@@ -1030,6 +1030,20 @@ main {
     hyphenate-limit-chars: 9 4 4;
   }
 
+  /* One interest to a line, so the slashes between them go */
+  .interest-list {
+    flex-direction: column;
+    margin-left: 0;
+  }
+
+  .interest-list li {
+    padding-left: 0;
+  }
+
+  .interest-list li::before {
+    content: none;
+  }
+
   /* Date in a narrow column beside the text */
   .news-item {
     grid-template-columns: 4.5rem minmax(0, 1fr);
@@ -1100,6 +1114,18 @@ main {
   /* Short rows keep their lines right against each other */
   .entry:not(.entry--strong) .entry-side {
     margin-top: 0;
+  }
+
+  /* The host of a talk takes its own line under the title, set like the
+     organisation in the other lists, so its comma is dropped */
+  .entry-inline {
+    display: block;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  .entry-comma {
+    display: none;
   }
 
   /* The role becomes a small heading with a line under it; roles are

@@ -208,7 +208,8 @@
       '<div class="entry-body">' +
       '<div class="entry-main">' +
       '<div class="entry-title">' + esc(o.title) +
-      (o.inline ? '<span class="entry-inline">, ' + esc(o.inline) + "</span>" : "") +
+      // The comma has its own element so a phone can drop it and set the host on its own line
+      (o.inline ? '<span class="entry-inline"><span class="entry-comma">, </span>' + esc(o.inline) + "</span>" : "") +
       "</div>" +
       (o.sub ? '<div class="entry-sub">' + esc(o.sub) + "</div>" : "") +
       (o.detail ? '<div class="entry-detail">' + esc(o.detail) + "</div>" : "") +
