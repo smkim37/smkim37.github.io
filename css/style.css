@@ -1,6 +1,4 @@
 /* ============================================================
- * style.css — single stylesheet, organized by numbered sections
- *
  *  01. Design tokens (light + dark themes)
  *  02. Reset & base
  *  03. Header & contents menu
@@ -103,7 +101,7 @@ h1, h2, h3, p {
   margin: 0;
 }
 
-ul, ol {
+ul {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -118,7 +116,6 @@ button {
   font: inherit;
 }
 
-/* Links inside running text */
 .prose a,
 .news-text a {
   text-decoration: underline;
@@ -231,7 +228,7 @@ button {
   display: block;
 }
 
-/* Contents menu — a single-column box that drops below its button */
+/* Contents menu: drops below its button */
 .menu {
   position: relative;
 }
@@ -287,7 +284,6 @@ main {
   padding-inline: var(--pad);
 }
 
-/* Sections are set apart by space alone */
 .block {
   margin-top: 4.5rem;
 }
@@ -434,16 +430,30 @@ main {
   color: var(--ink-3);
 }
 
-/* One row; every interest carries the same weight */
+/* Every interest carries the same weight. A slash sits before each one,
+   and the slash that would start a line is clipped off */
+.interests {
+  overflow: hidden;
+}
+
 .interest-list {
   display: flex;
   flex-wrap: wrap;
+  margin-left: -1.6rem;
   font-weight: 500;
 }
 
-.interest-list li:not(:last-child)::after {
+.interest-list li {
+  position: relative;
+  padding-left: 1.6rem;
+}
+
+.interest-list li::before {
   content: "/";
-  margin-inline: 0.6rem;
+  position: absolute;
+  left: 0;
+  width: 1.6rem;
+  text-align: center;
   font-weight: 400;
   color: var(--line);
 }
@@ -546,7 +556,6 @@ main {
   text-wrap: balance;
 }
 
-/* Venue tag, Abstract button, then any distinction on one row */
 .pub-tags {
   display: flex;
   flex-wrap: wrap;
@@ -584,15 +593,6 @@ main {
   cursor: pointer;
 }
 
-.pub-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 1.1rem;
-  margin-top: 0.55rem;
-  font-size: 0.9375rem;
-}
-
 .pub-toggle:hover,
 .pub-toggle[aria-expanded="true"] {
   border-color: var(--ink);
@@ -604,6 +604,15 @@ main {
 
 .pub-toggle[aria-expanded="true"] svg {
   transform: rotate(180deg);
+}
+
+.pub-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.1rem;
+  margin-top: 0.55rem;
+  font-size: 0.9375rem;
 }
 
 .pub-link {

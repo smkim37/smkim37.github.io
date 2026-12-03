@@ -1,16 +1,8 @@
-/* ============================================================
- * data.js — ALL site content lives here.
- *
- * HOW TO EDIT:
- *  - Plain strings (e.g. paper titles, URLs, "ICLR 2026") are shown
- *    in BOTH languages as-is.
- *  - Objects shaped { en: "...", ko: "..." } are language-switched.
- *  - To add a publication / news item / award, copy an existing
- *    object in the matching array and edit it. Order on the page
- *    follows array order (put newest first).
- *  - Simple HTML (<b>, <a>) is allowed ONLY inside news `text` and
- *    the `profile.bio` paragraphs.
- * ============================================================ */
+/* All site content. See README.md for how to edit it.
+ *  - A plain string is shown as is in both languages.
+ *  - { en: "...", ko: "..." } switches with the language toggle.
+ *  - Arrays render in order, newest first.
+ *  - HTML (<b>, <a>) works only in news `text` and `profile.bio`. */
 
 const SITE = {
   config: {
@@ -19,7 +11,6 @@ const SITE = {
     cv: "assets/suminkim_cv.pdf?v=20261203d",
   },
 
-  /* ---------- UI labels (nav + section/sub-section titles) ---------- */
   ui: {
     nav: {
       about:          { en: "About",             ko: "소개" },
@@ -55,20 +46,16 @@ const SITE = {
     },
   },
 
-  /* ---------- Profile / hero / about ---------- */
   profile: {
     name: "Sumin Kim", // shown in English in both languages
     title: {
       en: "Ph.D. Student",
       ko: "박사과정",
     },
-    lab: {
-      name: { en: "Visual Information Processing Lab", ko: "시각정보처리 연구실" },
-    },
+    lab: { en: "Visual Information Processing Lab", ko: "시각정보처리 연구실" },
     university: { en: "Seoul National University", ko: "서울대학교" },
     emailDisplay: "sumink [at] snu.ac.kr", // spam-safe display form
     location: { en: "Seoul, South Korea", ko: "대한민국 서울" },
-    // Simple <a> tags are allowed inside bio paragraphs.
     bio: [
       {
         en: 'I am a second-year Integrated M.S./Ph.D. student in <a href="https://gsds.snu.ac.kr" target="_blank" rel="noopener">Data Science</a> at <a href="https://en.snu.ac.kr" target="_blank" rel="noopener">Seoul National University</a>, advised by <a href="http://www.joonseok.net/home.html" target="_blank" rel="noopener">Prof. Joonseok Lee</a> at the <a href="https://vip.snu.ac.kr" target="_blank" rel="noopener">Visual Information Processing Lab</a>.',
@@ -79,7 +66,6 @@ const SITE = {
         ko: "멀티모달 대규모 언어 모델을 이용한 긴 비디오 이해를 연구하고 있습니다. 현재의 모델은 긴 비디오에서 일부 프레임만 뽑아 쓰고 시각 외의 정보는 제쳐 두는 경우가 많아, 짧게 지나가거나 멀리 떨어진 순간들에 흩어져 있거나 오디오와 음성에 담긴 단서를 놓치기 쉽습니다. 저는 모델이 현실적인 컨텍스트와 연산 예산 안에서 비디오 전체, 즉 모든 프레임과 그에 수반되는 모달리티를 받아들이고 이를 충실하게 추론할 수 있는 방법을 연구합니다. 나아가 기계가 대규모 멀티모달 신호를 인지하고 추론할 수 있게 하는 비디오 표현에 관심이 있습니다.",
       },
     ],
-    // Shown as one list; every item carries the same weight.
     interests: {
       en: ["Video Understanding", "Multimodal Learning", "Representation Learning", "Computer Vision", "Deep Learning"],
       ko: ["비디오 이해", "멀티모달 학습", "표현 학습", "컴퓨터 비전", "딥러닝"],
@@ -115,9 +101,8 @@ const SITE = {
     },
   ],
 
-  /* ---------- News (newest first; `highlight: true` = full-strength text)
-   * Keep this list focused: program admissions and paper acceptances
-   * only (reviewer service goes in `service`, not here). ---------- */
+  /* Program admissions and paper acceptances only.
+   * `highlight: true` shows the text at full strength. */
   news: [
     {
       date: { en: "Sep 2026", ko: "2026.09" },
@@ -152,12 +137,8 @@ const SITE = {
     },
   ],
 
-  /* ---------- Publications ----------
-   * `image`    — representative figure, shown left of the entry
-   *              (assets/pubs/, wide figures of about 5:2 fit best).
-   * `abstract` — opens when the Abstract button is clicked; { en, ko },
-   *              or a plain string shown in both languages.
-   * Both are optional. ---------- */
+  /* `id` is the CV number and the anchor (#pub-c3). `award`, `image`
+   * (assets/pubs/, about 5:2), and `abstract` are optional. */
   publications: [
     {
       id: "C3",
@@ -165,7 +146,6 @@ const SITE = {
       authors: "Mingu Kang, Sumin Kim, Hyunjin Lee, Sungmin Yang, Yoori Oh†, and Joonseok Lee†",
       venue: "Conference on Neural Information Processing Systems, 2026",
       venueTag: "NeurIPS 2026",
-      award: null,
       image: "assets/pubs/qlvsumm.webp",
       imageAlt: "Two queries about the same flight accident, its cause and its result, lead to different summaries.",
       abstract: {
@@ -182,7 +162,6 @@ const SITE = {
       authors: "Sumin Kim*, Hyemin Jeong*, Mingu Kang*, Yejin Kim, Yoori Oh†, and Joonseok Lee†",
       venue: "International Conference on Learning Representations, 2026",
       venueTag: "ICLR 2026",
-      award: null,
       image: "assets/pubs/triplesumm.webp",
       imageAlt: "Qualitative examples on MoSu: fusion attention weights over visual, text, and audio shift across each video, and the predicted summaries are compared with the ground truth and prior methods.",
       abstract: {
@@ -238,7 +217,6 @@ const SITE = {
     },
   ],
 
-  /* ---------- Experience & Projects ---------- */
   experience: [
     {
       role: { en: "AI Researcher", ko: "AI 연구원" },
@@ -293,19 +271,17 @@ const SITE = {
     },
   ],
 
-  /* ---------- Fellowships & Awards ---------- */
+  /* An optional `note` is shown in red, here and in `awards`. */
   fellowships: [
     {
       name: { en: "NRF Graduate Research Encouragement Grant", ko: "석사과정생 연구장려금" },
       org: { en: "National Research Foundation of Korea (NRF)", ko: "한국연구재단 (NRF)" },
       year: { en: "Sep 2025 – Aug 2026", ko: "2025.09 – 2026.08" },
-      note: null,
     },
     {
       name: { en: "Yulchon AI Research Fellowship", ko: "율촌 AI 연구 펠로우십" },
       org: { en: "Yulchon Foundation", ko: "율촌재단" },
       year: { en: "Aug 2025", ko: "2025.08" },
-      note: null,
     },
     {
       name: { en: "Presidential Science Scholarship, Engineering", ko: "대통령과학장학금 (공학)" },
@@ -317,25 +293,21 @@ const SITE = {
       name: { en: "Student Success Leader Scholarship", ko: "학생성공 리더 장학금" },
       org: { en: "Sungkyunkwan University", ko: "성균관대학교" },
       year: "2022, 2023, 2024",
-      note: null,
     },
     {
       name: { en: "Excellence Performance Scholarship", ko: "우수성과 장학금" },
       org: { en: "AI Convergence and Open Sharing System (COSS)", ko: "AI 혁신공유대학 (COSS)" },
       year: { en: "Jan 2024", ko: "2024.01" },
-      note: null,
     },
     {
       name: { en: "University Innovation Scholarship", ko: "대학혁신 장학금" },
       org: { en: "Sungkyunkwan University", ko: "성균관대학교" },
       year: "2021, 2023",
-      note: null,
     },
     {
       name: { en: "Academic Excellence Scholarship", ko: "성적우수 장학금" },
       org: { en: "College of Computing and Informatics, Sungkyunkwan University", ko: "성균관대학교 소프트웨어융합대학" },
       year: { en: "Dec 2023", ko: "2023.12" },
-      note: null,
     },
   ],
 
@@ -398,7 +370,6 @@ const SITE = {
     },
   ],
 
-  /* ---------- Talks, Teaching, Service, Activities ---------- */
   talks: [
     {
       title: { en: "“Agentic AI in University Life”", ko: "“대학 생활에서의 Agentic AI”" },
@@ -432,9 +403,8 @@ const SITE = {
     },
   ],
 
-  /* One block per role (Teaching Assistant, Instructor, …), newest role
-   * first. Inside a role: one entry per course, every semester listed in
-   * `terms` oldest first, courses ordered by their most recent semester. */
+  /* One block per role, newest role first. A course appears once, with
+   * its `terms` oldest first; courses go by their most recent term. */
   teaching: [
     {
       role: { en: "Teaching Assistant", ko: "조교" },
@@ -477,9 +447,8 @@ const SITE = {
     },
   ],
 
-  /* One block per role (Reviewer, Area Chair, …), newest role first.
-   * Inside a role, list one venue per line with its years in ascending
-   * order; the venue whose year was added most recently goes on top. */
+  /* One block per role, newest role first. Years ascend; the venue
+   * whose year was added most recently goes on top. */
   service: [
     {
       role: { en: "Reviewer", ko: "리뷰어" },
@@ -519,9 +488,8 @@ const SITE = {
     },
   ],
 
-  /* ---------- Athlete (baseball career; last section; website only, not in the CV) ----------
-   * `story` is running text, one object per paragraph. `titles` has the
-   * same shape as `service`; an optional `note` is shown in red. */
+  /* Website only, not in the CV. `story` has one object per paragraph;
+   * `titles` has the shape of `service`, with an optional red `note`. */
   athlete: {
     story: [
       {

@@ -1,11 +1,6 @@
-/* ============================================================
- * main.js — renders content from js/data.js and wires up the
- * theme / language toggles, the contents menu, the abstract
- * toggles on publications, and the back-to-top button.
- *
- * You should NOT need to edit this file to update content —
- * edit js/data.js instead.
- * ============================================================ */
+/* Renders the content in js/data.js and wires up the theme and language
+ * toggles, the contents menu, the abstracts, and the back-to-top button.
+ * Content changes go in js/data.js, not here. */
 
 (function () {
   "use strict";
@@ -86,7 +81,7 @@
     container("heroTitle").textContent = t(p.title);
     // Two spans, so a narrow screen breaks the line after the comma
     container("heroAffiliation").innerHTML =
-      "<span>" + esc(t(p.lab.name)) + ",</span> <span>" + esc(t(p.university)) + "</span>";
+      "<span>" + esc(t(p.lab)) + ",</span> <span>" + esc(t(p.university)) + "</span>";
     container("heroContact").innerHTML =
       "<span>" + esc(t(p.location)) + "</span>" +
       '<span class="hero-email">' + esc(p.emailDisplay) + "</span>";
@@ -134,7 +129,7 @@
 
     const figure = p.image
       ? '<div class="pub-figure"><img src="' + esc(p.image) + '" alt="' +
-        esc(p.imageAlt ? t(p.imageAlt) : "") + '" loading="lazy" decoding="async"></div>'
+        esc(t(p.imageAlt) || "") + '" loading="lazy" decoding="async"></div>'
       : "";
 
     const toggle = abstract
@@ -296,11 +291,8 @@
     return { title: t(h.name), sub: t(h.org), date: t(h.year), note: t(h.note) };
   }
 
-  function renderFellowships() {
+  function renderHonors() {
     entryList("fellowships", SITE.fellowships.map(honor));
-  }
-
-  function renderAwards() {
     entryList("awards", SITE.awards.map(honor));
   }
 
@@ -380,8 +372,7 @@
     renderPatents();
     renderWorkExperience();
     renderProjects();
-    renderFellowships();
-    renderAwards();
+    renderHonors();
     renderTalks();
     renderTeaching();
     renderServices();
@@ -447,16 +438,11 @@
       setMenu(!header.classList.contains("nav-open"));
     });
 
-    header.querySelectorAll(".site-nav a").forEach(function (a) {
-      a.addEventListener("click", function () {
-        setMenu(false);
-      });
-    });
-
-    // Close on a click outside the menu or on Escape
+    // Close on a section link, a click outside the menu, or Escape
     const menu = header.querySelector(".menu");
     document.addEventListener("click", function (e) {
-      if (header.classList.contains("nav-open") && !menu.contains(e.target)) setMenu(false);
+      if (!header.classList.contains("nav-open")) return;
+      if (e.target.closest(".site-nav a") || !menu.contains(e.target)) setMenu(false);
     });
 
     document.addEventListener("keydown", function (e) {

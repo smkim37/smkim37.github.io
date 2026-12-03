@@ -7,7 +7,6 @@
   <meta name="description" content="Sumin Kim is a Ph.D. student at Seoul National University researching computer vision, video understanding, and multimodal learning at the Visual Information Processing Lab." />
   <link rel="canonical" href="https://sumin-kim.com/" />
 
-  <!-- Open Graph / Twitter -->
   <meta property="og:type" content="profile" />
   <meta property="og:title" content="Sumin Kim — Ph.D. Student, Seoul National University" />
   <meta property="og:description" content="Researching computer vision, video understanding, and multimodal learning at the Visual Information Processing Lab, SNU." />
@@ -23,8 +22,7 @@
 
   <meta name="google-site-verification" content="WcUpM1gpsQxpw9ykxBB5e9KO-1zQYVf65nIkLFC3_MY" />
 
-  <!-- Apply saved theme before first paint (avoids dark-mode flash).
-       Light is the default for everyone; the OS color scheme is ignored. -->
+  <!-- Set the theme before first paint. Light is the default; the OS setting is ignored. -->
   <script>
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
   </script>
@@ -32,13 +30,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
-  <!-- The Korean font list is large and only the Korean view needs it, so it loads without holding up the page -->
+  <!-- The Korean font is large, so it loads without holding up the page -->
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
-  <!-- Change ?v= here and on the two scripts at the bottom whenever the design files change -->
-  <link rel="stylesheet" href="css/style.css?v=20261203b" />
+  <!-- Change ?v= here and on the two scripts at the bottom when the CSS or main.js changes -->
+  <link rel="stylesheet" href="css/style.css?v=20261203c" />
 
-  <!-- Structured data for search engines -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -65,7 +62,7 @@
 
   <header class="site-header" id="site-header">
     <div class="header-inner">
-      <a class="brand" href="#top" aria-label="Sumin Kim — home">Sumin&nbsp;Kim</a>
+      <a class="brand" href="#top" aria-label="Sumin Kim — home">Sumin Kim</a>
 
       <div class="header-actions">
         <a id="cv-button" class="hdr-btn" href="assets/suminkim_cv.pdf" target="_blank" rel="noopener" data-i18n="labels.cvButton">CV</a>
@@ -79,7 +76,6 @@
             <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="burger-open" d="M4 7h16M4 12h16M4 17h16"/><path class="burger-close" d="M6 6l12 12M18 6L6 18"/></svg>
             <span data-i18n="labels.tocTitle">Contents</span>
           </button>
-          <!-- Contents menu: single-column box under the button -->
           <nav class="site-nav" id="site-nav" aria-label="Sections">
             <ul>
               <li><a href="#about" data-i18n="nav.about">About</a></li>
@@ -114,7 +110,6 @@
       </p>
     </noscript>
 
-    <!-- ===== Hero + About ===== -->
     <section id="about" aria-labelledby="about-heading">
       <div class="hero">
         <div class="hero-text">
@@ -138,7 +133,6 @@
       </div>
     </section>
 
-    <!-- ===== Sections ===== -->
     <section id="news" aria-labelledby="news-heading" class="block">
       <div class="block-head">
         <h2 id="news-heading" class="block-label" data-i18n="nav.news">News</h2>
@@ -249,7 +243,7 @@
     <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
   </button>
 
-  <script src="js/data.js?v=20261203b" defer></script>
-  <script src="js/main.js?v=20261203b" defer></script>
+  <script src="js/data.js?v=20261203c" defer></script>
+  <script src="js/main.js?v=20261203c" defer></script>
 </body>
 </html>
