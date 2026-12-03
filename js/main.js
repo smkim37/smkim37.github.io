@@ -1,7 +1,7 @@
 /* ============================================================
- * main.js — renders content from js/data.js and wires up
- * theme / language toggles, mobile nav, scrollspy, reveal
- * animations, and the back-to-top button.
+ * main.js — renders content from js/data.js and wires up the
+ * theme / language toggles, the contents menu, the abstract
+ * toggles on publications, and the back-to-top button.
  *
  * You should NOT need to edit this file to update content —
  * edit js/data.js instead.
@@ -13,6 +13,9 @@
   /* ---------- state & helpers ---------- */
 
   let lang = localStorage.getItem("lang") || "en";
+
+  // Publications whose abstract is open (kept across language switches).
+  const openAbstracts = new Set();
 
   // Translate: {en, ko} objects are language-switched, plain values pass through.
   function t(v) {
@@ -39,7 +42,11 @@
     return t(SITE.ui.labels[key]);
   }
 
-  /* ---------- inline SVG icons (16x16, currentColor) ---------- */
+  function container(key) {
+    return document.querySelector('[data-render="' + key + '"]');
+  }
+
+  /* ---------- inline SVG icons (currentColor) ---------- */
 
   const ICONS = {
     email:
@@ -52,23 +59,22 @@
       '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>',
     cv:
       '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1h-5zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5z"/><path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5L9.5 0zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5z"/></svg>',
+    chevron:
+      '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>',
   };
 
-  /* ---------- renderers ---------- */
+  /* ---------- hero / about ---------- */
 
-  function container(key) {
-    return document.querySelector('[data-render="' + key + '"]');
-  }
-
-  function profileChips(links) {
+  function profileLinks(links, withIcons) {
     return links
       .map(function (l) {
-        const newTab = l.url.startsWith("http") || l.icon === "cv";
-        const labelText = l.icon === "cv" ? label("cvButton") : l.label;
+        // The CV link takes its address from config.cv and its label from ui.labels
+        const isCv = l.icon === "cv";
+        const url = isCv ? SITE.config.cv : l.url;
         return (
-          '<a class="chip" href="' + esc(l.url) + '"' +
-          (newTab ? ' target="_blank" rel="noopener"' : "") +
-          ">" + (ICONS[l.icon] || "") + esc(labelText) + "</a>"
+          '<a class="link-item" href="' + esc(url) + '"' +
+          (isCv || url.startsWith("http") ? ' target="_blank" rel="noopener"' : "") + ">" +
+          (withIcons ? ICONS[l.icon] || "" : "") + esc(isCv ? label("cvButton") : l.label) + "</a>"
         );
       })
       .join("");
@@ -76,208 +82,281 @@
 
   function renderHero() {
     const p = SITE.profile;
-    container("heroName").innerHTML =
-      '<span class="name-accent">' + esc(t(p.name)) + "</span>";
+    container("heroName").textContent = t(p.name);
     container("heroTitle").textContent = t(p.title);
-    container("heroAffiliation").innerHTML =
-      '<span class="affil-line">' + esc(t(p.lab.name)) + ", " + esc(t(p.university)) + "</span>" +
-      '<span class="affil-line">' + esc(t(p.location)) +
-      ' · <span class="affil-email">' + esc(p.emailDisplay) + "</span></span>";
-    container("heroLinks").innerHTML = profileChips(p.links);
+    container("heroAffiliation").textContent = t(p.lab.name) + ", " + t(p.university);
+    container("heroContact").innerHTML =
+      "<span>" + esc(t(p.location)) + "</span>" +
+      '<span class="hero-email">' + esc(p.emailDisplay) + "</span>";
+    container("heroLinks").innerHTML = profileLinks(p.links, true);
+
     container("bio").innerHTML = p.bio
       .map(function (para) {
         return "<p>" + t(para) + "</p>"; // trusted author-written HTML (allows <a>)
       })
       .join("");
 
-    const tagRow = function (items, cls) {
-      return (
-        '<div class="tag-list">' +
-        items.map(function (x) {
-          return '<span class="tag' + (cls ? " " + cls : "") + '">' + esc(x) + "</span>";
-        }).join("") +
-        "</div>"
-      );
-    };
     container("interests").innerHTML =
       '<h3 class="interests-label">' + esc(label("interests")) + "</h3>" +
-      tagRow(t(SITE.profile.interests.broad), "") +
-      tagRow(t(SITE.profile.interests.topics), "tag--sub");
+      '<ul class="interest-list">' +
+      t(p.interests).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") +
+      "</ul>";
   }
 
-  function renderEducation() {
-    container("education").innerHTML =
-      '<div class="reveal">' +
-      SITE.education.map(function (e) {
-        return (
-          '<div class="edu-item">' +
-          '<div><div class="edu-school">' + esc(t(e.school)) + "</div>" +
-          '<div class="edu-degree">' + esc(t(e.degree)) + "</div>" +
-          (e.note ? '<div class="edu-note">' + esc(t(e.note)) + "</div>" : "") +
-          "</div>" +
-          '<div class="edu-side"><div class="edu-period">' + esc(t(e.period)) + "</div>" +
-          (e.location ? '<div class="edu-loc">' + esc(t(e.location)) + "</div>" : "") +
-          "</div>" +
-          "</div>"
-        );
-      }).join("") +
-      "</div>";
-  }
+  /* ---------- news ---------- */
 
   function renderNews() {
     container("news").innerHTML =
-      '<div class="news-list">' +
-      SITE.news.map(function (n, i) {
+      '<ul class="news">' +
+      SITE.news.map(function (n) {
         return (
-          '<div class="news-item' + (n.highlight ? " highlight" : "") +
-          ' reveal" style="transition-delay:' + Math.min(i * 50, 200) + 'ms">' +
-          '<div class="news-date">' + esc(t(n.date)) + "</div>" +
+          '<li class="news-item' + (n.highlight ? " is-key" : "") + '">' +
+          '<span class="news-date">' + esc(t(n.date)) + "</span>" +
           '<p class="news-text">' + t(n.text) + "</p>" + // trusted HTML from data.js
-          "</div>"
+          "</li>"
         );
       }).join("") +
-      "</div>";
+      "</ul>";
   }
 
-  function pubCard(p, i) {
+  /* ---------- publications ---------- */
+
+  function pubKey(p, i) {
+    return String(p.id || "p" + i).toLowerCase().replace(/[^a-z0-9-]/g, "");
+  }
+
+  function pubItem(p, i) {
+    const key = pubKey(p, i);
+    const abstract = t(p.abstract);
+    const open = openAbstracts.has(key);
+
+    const figure = p.image
+      ? '<div class="pub-figure"><img src="' + esc(p.image) + '" alt="' +
+        esc(p.imageAlt ? t(p.imageAlt) : "") + '" loading="lazy" decoding="async"></div>'
+      : "";
+
+    const toggle = abstract
+      ? '<button class="pub-toggle" type="button" data-key="' + key + '" aria-expanded="' + open +
+        '" aria-controls="abstract-' + key + '">' + esc(label("abstract")) + ICONS.chevron + "</button>"
+      : "";
+
+    // Venue tag, Abstract button, then any distinction, on one row
+    const tags = p.venueTag || p.award || toggle
+      ? '<div class="pub-tags">' +
+        (p.venueTag ? '<span class="tag">' + esc(p.venueTag) + "</span>" : "") +
+        toggle +
+        (p.award ? '<span class="distinction">' + esc(t(p.award)) + "</span>" : "") +
+        "</div>"
+      : "";
+
+    const links = (p.links || [])
+      .map(function (l) {
+        return '<a class="pub-link" href="' + esc(l.url) + '" target="_blank" rel="noopener">' +
+          esc(l.label) + "</a>";
+      })
+      .join("");
+
     return (
-      '<article class="pub-card reveal" style="transition-delay:' + Math.min(i * 60, 200) + 'ms">' +
-      (p.id ? '<span class="pub-id" aria-hidden="true">' + esc(p.id) + "</span>" : "") +
+      '<article class="pub' + (figure ? "" : " pub--plain") + '" id="pub-' + key + '">' +
+      figure +
+      '<div class="pub-body">' +
       '<h3 class="pub-title">' + esc(p.title) + "</h3>" +
       '<p class="pub-authors">' + boldMyName(p.authors) + "</p>" +
       '<p class="pub-venue">' + esc(t(p.venue)) + "</p>" +
-      (p.venueTag || p.award
-        ? '<div class="pub-badges">' +
-          (p.venueTag ? '<span class="pub-venue-tag">' + esc(p.venueTag) + "</span>" : "") +
-          (p.award ? '<span class="pub-award">' + esc(t(p.award)) + "</span>" : "") +
-          "</div>"
-        : "") +
-      (p.links && p.links.length
-        ? '<div class="pub-links">' +
-          p.links.map(function (l) {
-            return '<a class="pub-link" href="' + esc(l.url) + '" target="_blank" rel="noopener">' +
-              esc(l.label) + "</a>";
-          }).join("") +
-          "</div>"
+      tags +
+      (links ? '<div class="pub-actions">' + links + "</div>" : "") +
+      "</div>" +
+      (abstract
+        ? '<div class="pub-abstract' + (open ? " is-open" : "") + '" id="abstract-' + key + '">' +
+          '<div class="pub-abstract-inner"><p>' + esc(abstract) + "</p></div></div>"
         : "") +
       "</article>"
     );
   }
 
   function renderPublications() {
-    container("publications").innerHTML =
-      '<p class="pub-legend reveal">' + esc(label("eqContrib")) + " · " + esc(label("corresp")) + "</p>" +
-      SITE.publications.map(pubCard).join("");
+    container("pubLegend").innerHTML =
+      "<span>" + esc(label("eqContrib")) + "</span><span>" + esc(label("corresp")) + "</span>";
+    container("publications").innerHTML = SITE.publications.map(pubItem).join("");
+  }
+
+  function initAbstracts() {
+    container("publications").addEventListener("click", function (e) {
+      const btn = e.target.closest(".pub-toggle");
+      if (!btn) return;
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(open));
+      document.getElementById(btn.getAttribute("aria-controls")).classList.toggle("is-open", open);
+      if (open) openAbstracts.add(btn.dataset.key);
+      else openAbstracts.delete(btn.dataset.key);
+    });
+  }
+
+  /* ---------- entry lists ----------
+   * One row shape for every list below the publications:
+   *   [logo]  title, inline                  date
+   *           sub / detail / note            loc
+   *           desc (full width of the text)
+   * `logo` puts the organisation's logo to the left of all the text.
+   * `inline` follows the title on the same line in a lighter weight.
+   * `date` may be an array (e.g. teaching terms): items are joined
+   * with commas and wrap between items, never inside one. */
+
+  function entry(o) {
+    const dates = o.date ? [].concat(o.date) : [];
+    return (
+      '<li class="entry' + (o.strong ? " entry--strong" : "") + '">' +
+      // The organisation is named in the text beside it, so the logo is decorative
+      (o.logo ? '<span class="entry-logo"><img src="' + esc(o.logo) + '" alt="" loading="lazy" /></span>' : "") +
+      '<div class="entry-body">' +
+      '<div class="entry-main">' +
+      '<div class="entry-title">' + esc(o.title) +
+      (o.inline ? '<span class="entry-inline">, ' + esc(o.inline) + "</span>" : "") +
+      "</div>" +
+      (o.sub ? '<div class="entry-sub">' + esc(o.sub) + "</div>" : "") +
+      (o.detail ? '<div class="entry-detail">' + esc(o.detail) + "</div>" : "") +
+      (o.note ? '<div class="entry-note distinction">' + esc(o.note) + "</div>" : "") +
+      "</div>" +
+      (dates.length || o.loc
+        ? '<div class="entry-side">' +
+          (dates.length
+            ? '<span class="entry-date">' +
+              dates.map(function (d) { return "<span>" + esc(d) + "</span>"; }).join(", ") +
+              "</span>"
+            : "") +
+          (o.loc ? '<span class="entry-loc">' + esc(o.loc) + "</span>" : "") +
+          "</div>"
+        : "") +
+      (o.desc ? '<p class="entry-desc">' + esc(o.desc) + "</p>" : "") +
+      (o.descHtml ? '<p class="entry-desc">' + o.descHtml + "</p>" : "") +
+      "</div></li>"
+    );
+  }
+
+  function entryList(key, items) {
+    container(key).innerHTML = '<ul class="entries">' + items.map(entry).join("") + "</ul>";
+  }
+
+  function renderEducation() {
+    entryList("education", SITE.education.map(function (e) {
+      return {
+        strong: true,
+        logo: e.logo,
+        title: t(e.school),
+        sub: t(e.degree),
+        detail: t(e.note),
+        date: t(e.period),
+        loc: t(e.location),
+      };
+    }));
   }
 
   function renderPatents() {
-    container("patents").innerHTML =
-      '<div class="reveal">' +
-      SITE.patents.map(function (pt) {
-        return (
-          '<div class="patent-item">' +
-          '<div class="patent-title">' + esc(pt.title) + "</div>" +
-          '<p class="patent-meta">' + esc(t(pt.status)) + "<br>" +
-          esc(label("inventors")) + ": " + boldMyName(pt.inventors) + "</p>" +
-          "</div>"
-        );
-      }).join("") +
-      "</div>";
-  }
-
-  function timelineItem(role, org, period, desc, location) {
-    return (
-      '<div class="timeline-item reveal">' +
-      '<div class="timeline-head">' +
-      '<div class="timeline-main">' +
-      '<span class="timeline-role">' + esc(role) + "</span>" +
-      '<div class="timeline-org">' + esc(org) + "</div>" +
-      "</div>" +
-      '<span class="timeline-side"><span class="timeline-period">' + esc(period) + "</span>" +
-      (location ? '<span class="timeline-loc">' + esc(location) + "</span>" : "") +
-      "</span>" +
-      "</div>" +
-      (desc ? '<p class="timeline-desc">' + esc(desc) + "</p>" : "") +
-      "</div>"
-    );
+    entryList("patents", SITE.patents.map(function (pt) {
+      return {
+        strong: true,
+        title: pt.title,
+        sub: t(pt.status),
+        descHtml: esc(label("inventors")) + ": " + boldMyName(pt.inventors),
+      };
+    }));
   }
 
   function renderWorkExperience() {
-    container("workExperience").innerHTML =
-      SITE.experience.map(function (e) {
-        return timelineItem(t(e.role), t(e.org), t(e.period), t(e.desc), e.location ? t(e.location) : null);
-      }).join("");
+    entryList("workExperience", SITE.experience.map(function (e) {
+      return {
+        strong: true,
+        logo: e.logo,
+        title: t(e.role),
+        sub: t(e.org),
+        date: t(e.period),
+        loc: t(e.location),
+        desc: t(e.desc),
+      };
+    }));
   }
 
   function renderProjects() {
-    container("projects").innerHTML =
-      SITE.projects.map(function (p) {
-        return timelineItem(t(p.name), t(p.sponsor), t(p.period), t(p.desc));
-      }).join("");
+    entryList("projects", SITE.projects.map(function (p) {
+      return {
+        strong: true,
+        logo: p.logo,
+        title: t(p.name),
+        sub: t(p.sponsor),
+        date: t(p.period),
+        desc: t(p.desc),
+      };
+    }));
   }
 
-  function rowList(items) {
-    return (
-      '<div class="row-list reveal">' +
-      items.map(function (r) {
-        return (
-          '<div class="row">' +
-          '<div class="row-main"><span class="row-title">' + esc(r.title) + "</span>" +
-          (r.sub ? '<div class="row-sub">' + esc(r.sub) + "</div>" : "") +
-          (r.note ? '<div><span class="row-note">' + esc(r.note) + "</span></div>" : "") +
-          "</div>" +
-          '<div class="row-date">' + esc(r.date) + "</div>" +
-          "</div>"
-        );
-      }).join("") +
-      "</div>"
-    );
+  // Fellowships and awards share one row shape
+  function honor(h) {
+    return { title: t(h.name), sub: t(h.org), date: t(h.year), note: t(h.note) };
   }
 
   function renderFellowships() {
-    container("fellowships").innerHTML =
-      rowList(SITE.fellowships.map(function (f) {
-        return { title: t(f.name), sub: t(f.org), date: t(f.year), note: f.note ? t(f.note) : null };
-      }));
+    entryList("fellowships", SITE.fellowships.map(honor));
   }
 
   function renderAwards() {
-    container("awards").innerHTML =
-      rowList(SITE.awards.map(function (a) {
-        return { title: t(a.name), sub: t(a.org), date: t(a.year), note: a.note ? t(a.note) : null };
-      }));
+    entryList("awards", SITE.awards.map(honor));
   }
 
   function renderTalks() {
-    container("talks").innerHTML =
-      rowList(SITE.talks.map(function (tk) {
-        return { title: t(tk.title), sub: t(tk.venue), date: t(tk.date) };
-      }));
+    entryList("talks", SITE.talks.map(function (tk) {
+      // Title and host on one line, as in the CV
+      return { title: t(tk.title), inline: t(tk.venue), date: t(tk.date) };
+    }));
+  }
+
+  /* Teaching and academic services: one group per role, the role on the
+     left and its courses or venues as the usual rows beside it. */
+  function roleGroups(key, groups, toEntry) {
+    container(key).innerHTML = groups.map(function (g) {
+      return (
+        '<div class="role-group">' +
+        '<h3 class="role-name">' + esc(t(g.role)) + "</h3>" +
+        '<ul class="entries">' +
+        (g.items || []).map(function (it) { return entry(toEntry(it)); }).join("") +
+        "</ul></div>"
+      );
+    }).join("");
   }
 
   function renderTeaching() {
-    container("teaching").innerHTML =
-      rowList(SITE.teaching.map(function (c) {
-        return { title: t(c.course), sub: label("ta") + ", " + t(c.school), date: t(c.term) };
-      }));
+    roleGroups("teaching", SITE.teaching, function (c) {
+      return {
+        title: t(c.course),
+        sub: t(c.school),
+        date: c.terms.map(t),
+      };
+    });
+  }
+
+  // A name with its years and, optionally, a distinction
+  function namedRow(it) {
+    return { title: t(it.name), date: t(it.year), note: t(it.note) };
   }
 
   function renderServices() {
-    container("services").innerHTML =
-      rowList(SITE.service.map(function (s) {
-        return { title: s.detail, sub: t(s.role), date: s.year || "" };
-      }));
+    roleGroups("services", SITE.service, namedRow);
   }
 
   function renderActivities() {
-    container("activities").innerHTML =
-      rowList(SITE.activities.map(function (a) {
-        return { title: t(a.role), sub: t(a.org), date: t(a.period) };
-      }));
+    entryList("activities", SITE.activities.map(function (a) {
+      return { title: t(a.role), sub: t(a.org), date: t(a.period) };
+    }));
+  }
+
+  function renderAthlete() {
+    container("athleteStory").innerHTML = SITE.athlete.story
+      .map(function (para) { return "<p>" + esc(t(para)) + "</p>"; })
+      .join("");
+    roleGroups("athleteTitles", SITE.athlete.titles, namedRow);
   }
 
   function renderFooter() {
-    container("footerLinks").innerHTML = profileChips(SITE.profile.links);
+    container("footerLinks").innerHTML = profileLinks(SITE.profile.links, false);
     container("footerCopyright").textContent = t(SITE.footer.copyright);
     container("footerSub").textContent = t(SITE.footer.sub);
   }
@@ -305,6 +384,7 @@
     renderTeaching();
     renderServices();
     renderActivities();
+    renderAthlete();
     renderFooter();
 
     // Localized aria-labels / button text
@@ -313,19 +393,15 @@
     langBtn.setAttribute("aria-label", label("langToggle"));
     document.getElementById("theme-toggle").setAttribute("aria-label", label("themeToggle"));
     document.getElementById("back-to-top").setAttribute("aria-label", label("backToTop"));
-    updateBurgerLabel();
-
-    initReveal(); // observe any freshly rendered .reveal elements
+    updateMenuLabel();
   }
 
   /* ---------- theme toggle ---------- */
 
   // Keep the browser-chrome color (mobile address bar) in sync with the theme.
   function syncThemeColorMeta() {
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) {
-      meta.content = document.documentElement.dataset.theme === "dark" ? "#0f1719" : "#ffffff";
-    }
+    document.querySelector('meta[name="theme-color"]').content =
+      getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
   }
 
   function initTheme() {
@@ -348,62 +424,63 @@
     });
   }
 
-  /* ---------- mobile nav ---------- */
+  /* ---------- contents menu ---------- */
 
   const header = document.getElementById("site-header");
-  const burger = document.getElementById("nav-toggle");
+  const menuBtn = document.getElementById("nav-toggle");
 
-  function updateBurgerLabel() {
+  function updateMenuLabel() {
     const open = header.classList.contains("nav-open");
-    burger.setAttribute("aria-expanded", String(open));
-    burger.setAttribute("aria-label", open ? label("menuClose") : label("menuOpen"));
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? label("menuClose") : label("menuOpen"));
   }
 
-  function initNav() {
-    burger.addEventListener("click", function () {
-      header.classList.toggle("nav-open");
-      updateBurgerLabel();
+  function setMenu(open) {
+    header.classList.toggle("nav-open", open);
+    updateMenuLabel();
+  }
+
+  function initMenu() {
+    menuBtn.addEventListener("click", function () {
+      setMenu(!header.classList.contains("nav-open"));
     });
 
     header.querySelectorAll(".site-nav a").forEach(function (a) {
       a.addEventListener("click", function () {
-        header.classList.remove("nav-open");
-        updateBurgerLabel();
+        setMenu(false);
       });
+    });
+
+    // Close on a click outside the menu or on Escape
+    const menu = header.querySelector(".menu");
+    document.addEventListener("click", function (e) {
+      if (header.classList.contains("nav-open") && !menu.contains(e.target)) setMenu(false);
     });
 
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && header.classList.contains("nav-open")) {
-        header.classList.remove("nav-open");
-        updateBurgerLabel();
-        burger.focus();
+        setMenu(false);
+        menuBtn.focus();
       }
     });
   }
 
-  /* ---------- scrollspy ---------- */
+  /* ---------- scrollspy: marks the current section in the menu ---------- */
 
   function initSpy() {
-    // id -> [toc link, mobile menu link]
     const links = {};
-    document.querySelectorAll('.toc a[href^="#"], .site-nav a[href^="#"]').forEach(function (a) {
-      const id = a.getAttribute("href").slice(1);
-      (links[id] = links[id] || []).push(a);
+    document.querySelectorAll('.site-nav a[href^="#"]').forEach(function (a) {
+      links[a.getAttribute("href").slice(1)] = a;
     });
-    const all = Object.keys(links).reduce(function (acc, k) {
-      return acc.concat(links[k]);
-    }, []);
 
     const spy = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting && links[entry.target.id]) {
-            all.forEach(function (a) {
-              a.classList.remove("active");
+            Object.keys(links).forEach(function (id) {
+              links[id].classList.remove("active");
             });
-            links[entry.target.id].forEach(function (a) {
-              a.classList.add("active");
-            });
+            links[entry.target.id].classList.add("active");
           }
         });
       },
@@ -415,86 +492,29 @@
     });
   }
 
-  /* ---------- reveal-on-scroll ---------- */
-
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let revealObserver = null;
-
-  function initReveal() {
-    if (reducedMotion) {
-      document.querySelectorAll(".reveal").forEach(function (el) {
-        el.classList.add("visible");
-      });
-      return;
-    }
-
-    if (!revealObserver) {
-      revealObserver = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              revealObserver.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08 }
-      );
-    }
-
-    document.querySelectorAll(".reveal:not(.visible)").forEach(function (el) {
-      revealObserver.observe(el);
-    });
-  }
-
-  /* ---------- portrait flip (tap support for touch devices) ---------- */
-
-  function initFlip() {
-    const card = document.getElementById("portrait-flip");
-    if (!card) return;
-    const inner = card.querySelector(".flip-inner");
-    let angle = 0;
-    const flip = function () {
-      angle += 180; // always accumulate in the same direction (rightward)
-      inner.style.transform = "rotateY(" + angle + "deg)";
-    };
-
-    if (window.matchMedia("(hover: hover)").matches) {
-      // desktop: cursor enter flips to the back, leaving spins onward to the front
-      card.addEventListener("mouseenter", flip);
-      card.addEventListener("mouseleave", flip);
-    } else {
-      // touch: each tap turns one more face in the same direction
-      card.addEventListener("click", flip);
-    }
-  }
-
   /* ---------- back-to-top ---------- */
 
   function initTopBtn() {
     const btn = document.getElementById("back-to-top");
-    btn.hidden = false;
-
-    window.addEventListener(
-      "scroll",
-      function () {
-        btn.classList.toggle("show", window.scrollY > 600);
-      },
-      { passive: true }
-    );
+    const sync = function () {
+      btn.classList.toggle("show", window.scrollY > 600);
+    };
+    window.addEventListener("scroll", sync, { passive: true });
+    sync();
 
     btn.addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+      window.scrollTo({ top: 0 }); // smooth unless reduced motion; set in CSS
     });
   }
 
   /* ---------- boot ---------- */
 
+  document.getElementById("cv-button").href = SITE.config.cv;
   renderAll();
   initTheme();
   initLang();
-  initNav();
+  initMenu();
   initSpy();
-  initFlip();
+  initAbstracts();
   initTopBtn();
 })();

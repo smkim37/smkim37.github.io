@@ -27,4 +27,4 @@ cd overleaf && latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir="$TM
 
 ## 홈페이지와의 관계
 
-홈페이지 내용은 CV를 따라간다. CV를 먼저 고치고, 요청이 오면 `js/data.js`의 해당 배열에 같은 내용을 넣는다. CV PDF를 교체할 때는 README의 "Replace the CV or photo" 절차대로 `?v=YYYYMMDD` 값도 함께 바꾼다.
+홈페이지 내용은 CV를 따라간다. 예외는 맨 아래 Athlete(운동선수) 섹션(`js/data.js`의 `athlete`)으로, 홈페이지에만 있고 CV에는 넣지 않는다. CV를 먼저 고치고, 요청이 오면 `js/data.js`의 해당 배열에 같은 내용을 넣는다. CV PDF를 교체할 때는 README의 "Replace the CV or photo" 절차대로 `?v=YYYYMMDD` 값도 함께 바꾼다.

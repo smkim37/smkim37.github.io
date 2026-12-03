@@ -8,15 +8,15 @@
  *  - To add a publication / news item / award, copy an existing
  *    object in the matching array and edit it. Order on the page
  *    follows array order (put newest first).
- *  - Simple HTML (<b>, <a>) is allowed ONLY inside news `text`.
+ *  - Simple HTML (<b>, <a>) is allowed ONLY inside news `text` and
+ *    the `profile.bio` paragraphs.
  * ============================================================ */
 
 const SITE = {
   config: {
-    siteUrl: "https://smkim37.github.io",
     myName: "Sumin Kim", // bolded automatically in author lists
-    portrait: "assets/suminkim_image.jpg",
-    cv: "assets/suminkim_cv.pdf?v=20261203",
+    // Every CV link on the page uses this address. Change ?v= when the PDF is replaced.
+    cv: "assets/suminkim_cv.pdf?v=20261203b",
   },
 
   /* ---------- UI labels (nav + section/sub-section titles) ---------- */
@@ -29,23 +29,23 @@ const SITE = {
       patents:        { en: "Patents",           ko: "특허" },
       workExperience: { en: "Work Experience",   ko: "경력" },
       projects:       { en: "Projects",          ko: "연구 과제" },
-      fellowships:    { en: "Fellowships & Scholarships", ko: "펠로우십·장학금" },
+      fellowships:    { en: "Fellowships & Scholarships", ko: "펠로우십 및 장학금" },
       awards:         { en: "Honors & Awards",   ko: "수상 내역" },
       talks:          { en: "Invited Talks",     ko: "초청 발표" },
       teaching:       { en: "Teaching",          ko: "강의" },
       services:       { en: "Academic Services", ko: "학술 활동" },
       activities:     { en: "Activities",        ko: "대외 활동" },
+      athlete:        { en: "Athlete",           ko: "운동선수" },
     },
     labels: {
       skipLink:    { en: "Skip to content",            ko: "본문 바로가기" },
-      heroEyebrow: { en: "Hello, I am",                ko: "안녕하세요," },
       cvButton:    { en: "CV",                         ko: "이력서" },
       tocTitle:    { en: "Contents",                   ko: "목차" },
-      interests:   { en: "Research Interests",         ko: "연구 분야" },
+      interests:   { en: "Research interests",         ko: "연구 분야" },
+      abstract:    { en: "Abstract",                   ko: "초록" },
       eqContrib:   { en: "* equal contribution",       ko: "* 공동 1저자" },
       corresp:     { en: "† corresponding author",     ko: "† 교신저자" },
       inventors:   { en: "Inventors",                  ko: "발명자" },
-      ta:          { en: "Teaching Assistant",         ko: "조교" },
       backToTop:   { en: "Back to top",                ko: "맨 위로" },
       themeToggle: { en: "Toggle dark mode",           ko: "다크 모드 전환" },
       langToggle:  { en: "한국어로 보기",               ko: "View in English" },
@@ -66,60 +66,56 @@ const SITE = {
       name: { en: "Visual Information Processing Lab", ko: "시각정보처리 연구실" },
     },
     university: { en: "Seoul National University", ko: "서울대학교" },
-    email: "sumink@snu.ac.kr",
     emailDisplay: "sumink [at] snu.ac.kr", // spam-safe display form
     location: { en: "Seoul, South Korea", ko: "대한민국 서울" },
     // Simple <a> tags are allowed inside bio paragraphs.
     bio: [
       {
-        en: 'I am a second-year Integrated M.S./Ph.D. student in <a href="https://gsds.snu.ac.kr" target="_blank" rel="noopener">Data Science</a> at <a href="https://en.snu.ac.kr" target="_blank" rel="noopener">Seoul National University</a>, where I am fortunate to be advised by <a href="http://www.joonseok.net/home.html" target="_blank" rel="noopener">Prof. Joonseok Lee</a> as a member of the <a href="https://vip.snu.ac.kr" target="_blank" rel="noopener">Visual Information Processing Lab</a>. Prior to that, I received my B.S. in <a href="https://sw.skku.edu/eng_sw/index.do" target="_blank" rel="noopener">Applied Artificial Intelligence</a> from <a href="https://www.skku.edu/eng/index.do" target="_blank" rel="noopener">Sungkyunkwan University</a>.',
-        ko: '<a href="https://www.snu.ac.kr" target="_blank" rel="noopener">서울대학교</a> <a href="https://gsds.snu.ac.kr" target="_blank" rel="noopener">데이터사이언스</a> 석박사통합과정 2년차로, <a href="https://vip.snu.ac.kr" target="_blank" rel="noopener">시각정보처리 연구실</a>에서 <a href="http://www.joonseok.net/home.html" target="_blank" rel="noopener">이준석 교수님</a>의 지도를 받고 있습니다. 그 전에는 <a href="https://www.skku.edu" target="_blank" rel="noopener">성균관대학교</a>에서 <a href="https://sw.skku.edu" target="_blank" rel="noopener">인공지능융합</a> 학사 학위를 받았습니다.',
+        en: 'I am a second-year Integrated M.S./Ph.D. student in <a href="https://gsds.snu.ac.kr" target="_blank" rel="noopener">Data Science</a> at <a href="https://en.snu.ac.kr" target="_blank" rel="noopener">Seoul National University</a>, advised by <a href="http://www.joonseok.net/home.html" target="_blank" rel="noopener">Prof. Joonseok Lee</a> at the <a href="https://vip.snu.ac.kr" target="_blank" rel="noopener">Visual Information Processing Lab</a>.',
+        ko: '<a href="https://www.snu.ac.kr" target="_blank" rel="noopener">서울대학교</a> <a href="https://gsds.snu.ac.kr" target="_blank" rel="noopener">데이터사이언스</a> 석박사통합과정 2년차로, <a href="https://vip.snu.ac.kr" target="_blank" rel="noopener">시각정보처리 연구실</a>에서 <a href="http://www.joonseok.net/home.html" target="_blank" rel="noopener">이준석 교수님</a>의 지도를 받고 있습니다.',
       },
       {
-        en: "My research lies at the intersection of computer vision and multimodal learning, with a focus on video understanding. I am particularly interested in learning spatiotemporal video representations that enable machines to effectively perceive and reason over multimodal signals. My recent work centers on multimodal video summarization, spanning generative modeling and end-to-end learning approaches.",
-        ko: "컴퓨터 비전과 멀티모달 학습의 교차점에서 비디오 이해를 중심으로 연구하고 있습니다. 특히 기계가 멀티모달 신호를 효과적으로 인지하고 추론할 수 있도록 하는 시공간 비디오 표현 학습에 관심이 많습니다. 최근에는 생성 모델링과 end-to-end 학습을 아우르는 멀티모달 비디오 요약 연구에 집중하고 있습니다.",
+        en: "My research focuses on long-form video understanding with multimodal large language models. Current models handle long videos by sampling a small subset of frames and often set aside non-visual streams, so evidence that is brief, scattered across distant moments, or carried by audio and speech is easily lost. I study how a model can instead take in a video in full, every frame together with its accompanying modalities, within a practical context and compute budget, and reason over it faithfully. More broadly, I am interested in video representations that let machines perceive and reason over multimodal signals at scale.",
+        ko: "멀티모달 대규모 언어 모델을 이용한 긴 비디오 이해를 연구하고 있습니다. 현재의 모델은 긴 비디오에서 일부 프레임만 뽑아 쓰고 시각 외의 정보는 제쳐 두는 경우가 많아, 짧게 지나가거나 멀리 떨어진 순간들에 흩어져 있거나 오디오와 음성에 담긴 단서를 놓치기 쉽습니다. 저는 모델이 현실적인 컨텍스트와 연산 예산 안에서 비디오 전체, 즉 모든 프레임과 그에 수반되는 모달리티를 받아들이고 이를 충실하게 추론할 수 있는 방법을 연구합니다. 나아가 기계가 대규모 멀티모달 신호를 인지하고 추론할 수 있게 하는 비디오 표현에 관심이 있습니다.",
       },
     ],
+    // Shown as one list; every item carries the same weight.
     interests: {
-      broad: {
-        en: ["Video Understanding", "Multimodal Learning", "Representation Learning"],
-        ko: ["비디오 이해", "멀티모달 학습", "표현 학습"],
-      },
-      topics: {
-        en: ["Computer Vision", "Deep Learning"],
-        ko: ["컴퓨터 비전", "딥러닝"],
-      },
+      en: ["Video Understanding", "Multimodal Learning", "Representation Learning", "Computer Vision", "Deep Learning"],
+      ko: ["비디오 이해", "멀티모달 학습", "표현 학습", "컴퓨터 비전", "딥러닝"],
     },
     links: [
       { icon: "email",    label: "Email",          url: "mailto:sumink@snu.ac.kr" },
       { icon: "linkedin", label: "LinkedIn",       url: "https://www.linkedin.com/in/smkim37" },
       { icon: "github",   label: "GitHub",         url: "https://github.com/smkim37" },
       { icon: "scholar",  label: "Google Scholar", url: "https://scholar.google.com/citations?user=-CnUimcAAAAJ" },
-      { icon: "cv",       label: "CV",             url: "assets/suminkim_cv.pdf?v=20261203" },
+      { icon: "cv" }, // address from config.cv, label from ui.labels.cvButton
     ],
   },
 
   education: [
     {
       school: { en: "Seoul National University", ko: "서울대학교" },
+      logo: "assets/logos/snu.webp",
       degree: { en: "Integrated M.S./Ph.D. in Data Science", ko: "데이터사이언스 석박사통합과정" },
       period: { en: "Mar 2025 – Present", ko: "2025.03 – 현재" },
       location: { en: "Seoul, South Korea", ko: "대한민국 서울" },
       note: {
-        en: "Advisor: Prof. Joonseok Lee · Visual Information Processing Lab",
-        ko: "지도교수: 이준석 · 시각정보처리 연구실",
+        en: "Advisor: Prof. Joonseok Lee, Visual Information Processing Lab",
+        ko: "지도교수: 이준석, 시각정보처리 연구실",
       },
     },
     {
       school: { en: "Sungkyunkwan University", ko: "성균관대학교" },
+      logo: "assets/logos/skku.webp",
       degree: { en: "B.S. in Applied Artificial Intelligence", ko: "인공지능융합 학사" },
       period: { en: "Mar 2020 – Feb 2025", ko: "2020.03 – 2025.02" },
       location: { en: "Seoul, South Korea", ko: "대한민국 서울" },
-      note: { en: "GPA 4.23/4.50 · Magna Cum Laude", ko: "GPA 4.23/4.50 · 우등 졸업" },
+      note: { en: "GPA 4.23/4.50, Magna Cum Laude", ko: "GPA 4.23/4.50, 우등 졸업" },
     },
   ],
 
-  /* ---------- News (newest first; `highlight: true` = accent border)
+  /* ---------- News (newest first; `highlight: true` = full-strength text)
    * Keep this list focused: program admissions and paper acceptances
    * only (reviewer service goes in `service`, not here). ---------- */
   news: [
@@ -150,13 +146,18 @@ const SITE = {
     {
       date: { en: "Mar 2025", ko: "2025.03" },
       text: {
-        en: "Started the Integrated M.S./Ph.D. program at Seoul National University (Visual Information Processing Lab).",
-        ko: "서울대학교 시각정보처리 연구실에서 석박사통합과정을 시작했습니다.",
+        en: "Started the Integrated M.S./Ph.D. program at Seoul National University.",
+        ko: "서울대학교에서 석박사통합과정을 시작했습니다.",
       },
     },
   ],
 
-  /* ---------- Publications ---------- */
+  /* ---------- Publications ----------
+   * `image`    — representative figure, shown left of the entry
+   *              (assets/pubs/, wide figures of about 5:2 fit best).
+   * `abstract` — opens when the Abstract button is clicked; { en, ko },
+   *              or a plain string shown in both languages.
+   * Both are optional. ---------- */
   publications: [
     {
       id: "C3",
@@ -165,6 +166,12 @@ const SITE = {
       venue: "Conference on Neural Information Processing Systems, 2026",
       venueTag: "NeurIPS 2026",
       award: null,
+      image: "assets/pubs/qlvsumm.webp",
+      imageAlt: "Two queries about the same flight accident, its cause and its result, lead to different summaries.",
+      abstract: {
+        en: "Query-aware video summarization (QVS) aims to select a concise set of moments relevant to a textual query in the context of the entire video. In long videos, addressing a query can require complementary evidence dispersed across distant moments. When such evidence must be combined under a limited summary budget, the usefulness of an additional segment depends not only on its relevance to the query, but also on which query-relevant information is already covered. We propose QLVSumm, which models this query-aware composition process through successive segment selections conditioned on the query, full video context, and partial summary. The model learns from unordered reference summaries while conditioning on its own selections, accommodating multiple valid selection orders. We introduce LQVS, a large-scale benchmark pairing long videos with multiple open-vocabulary queries and budget-constrained extractive summaries. By pairing each video with multiple queries, LQVS also enables evaluation of how summaries vary across different information needs. Query Disentanglement Consistency (QDC) complements per-query evaluation by measuring whether queries with more similar reference summaries also have more similar predicted summaries within the same video. Experiments on LQVS demonstrate state-of-the-art performance and stronger cross-query consistency, with gains on queries requiring evidence from multiple parts of a video.",
+        ko: "질의 기반 비디오 요약(Query-aware Video Summarization, QVS)은 비디오 전체의 맥락 속에서 텍스트 질의와 관련된 순간들을 간결하게 골라내는 과제입니다. 긴 비디오에서는 하나의 질의에 답하기 위해 서로 멀리 떨어진 순간들에 흩어져 있는 상호보완적인 근거가 필요할 수 있습니다. 이러한 근거를 제한된 요약 분량 안에서 조합해야 할 때, 새로 추가할 구간의 유용성은 질의와의 관련성뿐 아니라 질의와 관련된 정보 가운데 무엇이 이미 요약에 담겼는지에도 좌우됩니다. 본 논문에서는 질의, 비디오 전체 맥락, 그리고 지금까지 구성된 부분 요약을 조건으로 구간을 차례로 선택함으로써 이러한 질의 기반 요약 구성 과정을 모델링하는 QLVSumm을 제안합니다. 모델은 순서가 정해지지 않은 정답 요약으로부터 학습하면서 자신이 앞서 선택한 구간을 조건으로 삼기 때문에, 타당한 선택 순서가 여러 가지인 경우도 수용할 수 있습니다. 또한 긴 비디오에 여러 개의 open-vocabulary 질의와 분량 제약이 있는 추출 요약을 짝지은 대규모 벤치마크 LQVS를 소개합니다. LQVS는 비디오마다 여러 질의를 짝지어, 정보 요구가 달라질 때 요약이 어떻게 달라지는지도 평가할 수 있게 합니다. 아울러 Query Disentanglement Consistency(QDC)는 같은 비디오 안에서 정답 요약이 비슷한 질의일수록 예측 요약도 비슷한지를 측정하여 질의별 평가를 보완합니다. LQVS에서의 실험 결과, QLVSumm은 state-of-the-art 성능과 더 높은 질의 간 일관성을 보였으며, 특히 비디오의 여러 부분에서 근거를 모아야 하는 질의에서 성능이 향상되었습니다.",
+      },
       links: [
         { label: "Website", url: "https://rkdrn79.github.io/QLVSumm-page" },
       ],
@@ -176,6 +183,12 @@ const SITE = {
       venue: "International Conference on Learning Representations, 2026",
       venueTag: "ICLR 2026",
       award: null,
+      image: "assets/pubs/triplesumm.webp",
+      imageAlt: "Qualitative examples on MoSu: fusion attention weights over visual, text, and audio shift across each video, and the predicted summaries are compared with the ground truth and prior methods.",
+      abstract: {
+        en: "The exponential growth of video content necessitates effective video summarization to efficiently extract key information from long videos. However, current approaches struggle to fully comprehend complex videos, primarily because they employ static or modality-agnostic fusion strategies. These methods fail to account for the dynamic, frame-dependent variations in modality saliency inherent in video data. To overcome these limitations, we propose TripleSumm, a novel architecture that adaptively weights and fuses the contributions of visual, text, and audio modalities at the frame level. Furthermore, a significant bottleneck for research into multimodal video summarization has been the lack of comprehensive benchmarks. Addressing this bottleneck, we introduce MoSu (Most Replayed Multimodal Video Summarization), the first large-scale benchmark that provides all three modalities. Extensive experiments demonstrate that TripleSumm achieves state-of-the-art performance, outperforming existing methods by a significant margin on four benchmarks, including MoSu.",
+        ko: "비디오 콘텐츠가 기하급수적으로 늘어나면서, 긴 비디오에서 핵심 정보를 효율적으로 추출하는 비디오 요약 기술의 필요성이 커지고 있습니다. 그러나 기존 방법들은 고정된 방식이나 모달리티를 구분하지 않는 융합 전략을 사용하기 때문에 복잡한 비디오를 충분히 이해하는 데 한계가 있습니다. 이러한 방법들은 프레임마다 중요한 모달리티가 동적으로 달라진다는 비디오 데이터의 고유한 특성을 반영하지 못합니다. 이러한 한계를 극복하기 위해, 시각, 텍스트, 오디오 모달리티의 기여도를 프레임 단위로 적응적으로 가중하고 융합하는 새로운 아키텍처 TripleSumm을 제안합니다. 한편 멀티모달 비디오 요약 연구에서는 포괄적인 벤치마크의 부재가 큰 걸림돌이었습니다. 이를 해결하기 위해 세 가지 모달리티를 모두 제공하는 최초의 대규모 벤치마크 MoSu(Most Replayed Multimodal Video Summarization)를 소개합니다. 광범위한 실험을 통해 TripleSumm이 MoSu를 포함한 네 개의 벤치마크에서 기존 방법들을 큰 폭으로 앞서며 state-of-the-art 성능을 달성함을 보였습니다.",
+      },
       links: [
         { label: "Paper",   url: "https://openreview.net/pdf?id=x74NsHGywD" },
         { label: "arXiv",   url: "https://arxiv.org/abs/2603.01169" },
@@ -191,6 +204,12 @@ const SITE = {
       venue: "International Conference on Computer Vision, 2025",
       venueTag: "ICCV 2025",
       award: { en: "Highlight Presentation (263/11,239 = 2.34%)", ko: "Highlight 발표 (263/11,239 = 2.34%)" },
+      image: "assets/pubs/summdiff.webp",
+      imageAlt: "SummDiff pipeline: a video encoder conditions a diffusion denoiser that generates frame importance scores.",
+      abstract: {
+        en: "Video summarization is a task of shortening a video by choosing a subset of frames while preserving its essential moments. Despite the innate subjectivity of the task, previous works have deterministically regressed to an averaged frame score over multiple raters, ignoring the inherent subjectivity of what constitutes a good summary. We propose a novel problem formulation by framing video summarization as a conditional generation task, allowing a model to learn the distribution of good summaries and to generate multiple plausible summaries that better reflect varying human perspectives. Adopting diffusion models for the first time in video summarization, our proposed method, SummDiff, dynamically adapts to visual contexts and generates multiple candidate summaries conditioned on the input video. Extensive experiments demonstrate that SummDiff not only achieves the state-of-the-art performance on various benchmarks but also produces summaries that closely align with individual annotator preferences. Moreover, we provide a deeper insight with novel metrics from an analysis of the knapsack, which is an important last step of generating summaries but has been overlooked in evaluation.",
+        ko: "비디오 요약은 핵심적인 순간을 보존하면서 일부 프레임만 선택해 비디오를 짧게 줄이는 과제입니다. 이 과제는 본질적으로 주관적임에도, 기존 연구들은 여러 평가자의 점수를 평균한 프레임 점수를 결정론적으로 회귀하는 방식을 취해 무엇이 좋은 요약인지에 대한 주관성을 반영하지 못했습니다. 본 논문에서는 비디오 요약을 조건부 생성 과제로 새롭게 정의하여, 모델이 좋은 요약의 분포를 학습하고 사람마다 다른 관점을 더 잘 반영하는 여러 개의 그럴듯한 요약을 생성할 수 있도록 합니다. 비디오 요약에 diffusion 모델을 처음으로 도입한 SummDiff는 시각적 맥락에 동적으로 적응하며, 입력 비디오를 조건으로 여러 개의 후보 요약을 생성합니다. 광범위한 실험을 통해 SummDiff가 다양한 벤치마크에서 state-of-the-art 성능을 달성할 뿐 아니라 개별 평가자의 선호에 가까운 요약을 생성함을 보였습니다. 나아가 요약 생성의 중요한 마지막 단계임에도 평가에서 간과되어 온 knapsack 과정을 분석하고, 이를 바탕으로 한 새로운 평가 지표로 더 깊은 통찰을 제공합니다.",
+      },
       links: [
         { label: "Paper",   url: "https://openaccess.thecvf.com/content/ICCV2025/papers/Kim_SummDiff_Generative_Modeling_of_Video_Summarization_with_Diffusion_ICCV_2025_paper.pdf" },
         { label: "arXiv",   url: "https://arxiv.org/abs/2510.08458" },
@@ -222,10 +241,25 @@ const SITE = {
   /* ---------- Experience & Projects ---------- */
   experience: [
     {
-      role: { en: "Undergraduate Researcher", ko: "학부 연구생" },
+      role: { en: "AI Researcher", ko: "AI 연구원" },
+      logo: "assets/logos/snu.webp",
       org: {
-        en: "Center for Artificial Intelligence, AI & Robotics Institute, Korea Institute of Science and Technology (KIST)",
-        ko: "한국과학기술연구원(KIST) AI·로봇연구소 인공지능연구센터",
+        en: "Visual Information Processing Lab, Seoul National University",
+        ko: "서울대학교 시각정보처리 연구실",
+      },
+      period: { en: "Feb 2024 – Present", ko: "2024.02 – 현재" },
+      location: { en: "Seoul, South Korea", ko: "대한민국 서울" },
+      desc: {
+        en: "Research on video understanding and multimodal learning. Joined as an undergraduate research intern and continued into the Integrated M.S./Ph.D. program in Mar 2025.",
+        ko: "비디오 이해와 멀티모달 학습을 연구하고 있습니다. 학부연구생으로 합류해 2025년 3월부터 석박사통합과정으로 연구를 이어가고 있습니다.",
+      },
+    },
+    {
+      role: { en: "Research Intern", ko: "연구 인턴" },
+      logo: "assets/logos/kist.webp",
+      org: {
+        en: "AI & Robotics Institute, Korea Institute of Science and Technology (KIST)",
+        ko: "한국과학기술연구원(KIST) AI로봇연구소",
       },
       period: { en: "Feb 2023 – Jun 2023", ko: "2023.02 – 2023.06" },
       location: { en: "Seoul, South Korea", ko: "대한민국 서울" },
@@ -240,19 +274,21 @@ const SITE = {
     {
       name: { en: "Multi-modal Fusion for Video Summarization", ko: "멀티모달 융합 기반 비디오 요약" },
       sponsor: { en: "NRF Basic Science Research Program", ko: "한국연구재단 기초연구사업" },
-      period: { en: "Sep 2025 – Present", ko: "2025.09 – 현재" },
+      logo: "assets/logos/nrf.webp",
+      period: { en: "Sep 2025 – Aug 2026", ko: "2025.09 – 2026.08" },
       desc: {
-        en: "Selected for the 2025 Basic Science Research Program funded by the National Research Foundation of Korea. Leading a research project to develop a robust video summarization framework by fusing multimodal data.",
-        ko: "2025년 한국연구재단 기초연구사업에 선정되어, 멀티모달 데이터를 융합한 강건한 비디오 요약 프레임워크 개발 연구를 이끌고 있습니다.",
+        en: "Selected for the 2025 Basic Science Research Program funded by the National Research Foundation of Korea. Led a research project to develop a robust video summarization framework by fusing multimodal data.",
+        ko: "2025년 한국연구재단 기초연구사업에 선정되어, 멀티모달 데이터를 융합한 강건한 비디오 요약 프레임워크 개발 연구를 이끌었습니다.",
       },
     },
     {
       name: { en: "Generative AI for Visual Effects", ko: "시각효과를 위한 생성형 AI" },
       sponsor: { en: "Samsung Electronics", ko: "삼성전자" },
+      logo: "assets/logos/samsung.webp",
       period: { en: "Jun 2025 – Dec 2025", ko: "2025.06 – 2025.12" },
       desc: {
         en: "Designed an SDXL-based visual-effects generation pipeline using LoRA fine-tuning, balancing style transfer strength with object-level semantic and geometric preservation.",
-        ko: "LoRA 파인튜닝을 활용한 SDXL 기반 시각효과 생성 파이프라인을 설계하여, 스타일 변환 강도와 객체 수준의 의미·기하 보존 간 균형을 맞췄습니다.",
+        ko: "LoRA 파인튜닝을 활용한 SDXL 기반 시각효과 생성 파이프라인을 설계하여, 스타일 변환 강도와 객체 수준의 의미 및 기하 보존 간 균형을 맞췄습니다.",
       },
     },
   ],
@@ -280,7 +316,7 @@ const SITE = {
     {
       name: { en: "Student Success Leader Scholarship", ko: "학생성공 리더 장학금" },
       org: { en: "Sungkyunkwan University", ko: "성균관대학교" },
-      year: "2022 · 2023 · 2024",
+      year: "2022, 2023, 2024",
       note: null,
     },
     {
@@ -292,7 +328,7 @@ const SITE = {
     {
       name: { en: "University Innovation Scholarship", ko: "대학혁신 장학금" },
       org: { en: "Sungkyunkwan University", ko: "성균관대학교" },
-      year: "2021 · 2023",
+      year: "2021, 2023",
       note: null,
     },
     {
@@ -320,8 +356,8 @@ const SITE = {
       year: { en: "Nov 2023", ko: "2023.11" },
     },
     {
-      name: { en: "Special Award, Uni-DTHON (AI & Data Track)", ko: "특별상, Uni-DTHON (AI·데이터 트랙)" },
-      org: { en: "Joint hackathon across 8 universities incl. SNU, KAIST, POSTECH", ko: "서울대·KAIST·POSTECH 등 8개 대학 연합 해커톤" },
+      name: { en: "Special Award, Uni-DTHON (AI & Data Track)", ko: "특별상, Uni-DTHON (AI & 데이터 트랙)" },
+      org: { en: "Joint hackathon across 8 universities incl. SNU, KAIST, POSTECH", ko: "서울대, KAIST, POSTECH 등 8개 대학 연합 해커톤" },
       year: { en: "Nov 2023", ko: "2023.11" },
     },
     {
@@ -396,64 +432,62 @@ const SITE = {
     },
   ],
 
+  /* One block per role (Teaching Assistant, Instructor, …), newest role
+   * first. Inside a role: one entry per course, every semester listed in
+   * `terms` oldest first, courses ordered by their most recent semester. */
   teaching: [
     {
-      course: { en: "Core Computing: Thinking with Computers", ko: "컴퓨팅핵심: 컴퓨터로 생각하기" },
-      school: { en: "Seoul National University", ko: "서울대학교" },
-      term: { en: "Fall 2026", ko: "2026년 2학기" },
-    },
-    {
-      course: { en: "Machine Learning for Visual Understanding", ko: "시각적 이해를 위한 기계학습" },
-      school: { en: "Seoul National University", ko: "서울대학교" },
-      term: { en: "Spring 2026", ko: "2026년 1학기" },
-    },
-    {
-      course: { en: "Core Computing: Thinking with Computers", ko: "컴퓨팅핵심: 컴퓨터로 생각하기" },
-      school: { en: "Seoul National University", ko: "서울대학교" },
-      term: { en: "Spring 2026", ko: "2026년 1학기" },
-    },
-    {
-      course: { en: "Programming for Data Analysis", ko: "데이터 분석을 위한 프로그래밍" },
-      school: { en: "Seoul National University", ko: "서울대학교" },
-      term: { en: "Winter 2026", ko: "2026년 겨울학기" },
-    },
-    {
-      course: { en: "Core Computing: Thinking with Computers", ko: "컴퓨팅핵심: 컴퓨터로 생각하기" },
-      school: { en: "Seoul National University", ko: "서울대학교" },
-      term: { en: "Fall 2025", ko: "2025년 2학기" },
-    },
-    {
-      course: { en: "Basic Computing: First Adventures in Computing", ko: "컴퓨팅 기초: 처음 만나는 컴퓨팅" },
-      school: { en: "Seoul National University", ko: "서울대학교" },
-      term: { en: "Summer 2025", ko: "2025년 여름학기" },
-    },
-    {
-      course: { en: "Computational Thinking and Software Coding", ko: "컴퓨팅사고와 SW코딩" },
-      school: { en: "Sungkyunkwan University", ko: "성균관대학교" },
-      term: { en: "Spring 2024", ko: "2024년 1학기" },
-    },
-    {
-      course: { en: "Artificial Intelligence Basics & Uses", ko: "AI 기초와 활용" },
-      school: { en: "Sungkyunkwan University", ko: "성균관대학교" },
-      term: { en: "Fall 2022", ko: "2022년 2학기" },
+      role: { en: "Teaching Assistant", ko: "조교" },
+      items: [
+        {
+          course: { en: "Core Computing: Thinking with Computers", ko: "컴퓨팅 핵심: 컴퓨터로 생각하기" },
+          school: { en: "Seoul National University", ko: "서울대학교" },
+          terms: [
+            { en: "Fall 2025", ko: "2025년 2학기" },
+            { en: "Spring 2026", ko: "2026년 1학기" },
+            { en: "Fall 2026", ko: "2026년 2학기" },
+          ],
+        },
+        {
+          course: { en: "Machine Learning for Visual Understanding", ko: "시각적 이해를 위한 기계학습" },
+          school: { en: "Seoul National University", ko: "서울대학교" },
+          terms: [{ en: "Spring 2026", ko: "2026년 1학기" }],
+        },
+        {
+          course: { en: "Programming for Data Analysis", ko: "데이터 분석을 위한 프로그래밍" },
+          school: { en: "Seoul National University", ko: "서울대학교" },
+          terms: [{ en: "Winter 2026", ko: "2026년 겨울학기" }],
+        },
+        {
+          course: { en: "Basic Computing: First Adventures in Computing", ko: "컴퓨팅 기초: 처음 만나는 컴퓨팅" },
+          school: { en: "Seoul National University", ko: "서울대학교" },
+          terms: [{ en: "Summer 2025", ko: "2025년 여름학기" }],
+        },
+        {
+          course: { en: "Computational Thinking and Software Coding", ko: "컴퓨팅사고와 SW코딩" },
+          school: { en: "Sungkyunkwan University", ko: "성균관대학교" },
+          terms: [{ en: "Spring 2024", ko: "2024년 1학기" }],
+        },
+        {
+          course: { en: "Artificial Intelligence Basics & Uses", ko: "AI 기초와 활용" },
+          school: { en: "Sungkyunkwan University", ko: "성균관대학교" },
+          terms: [{ en: "Fall 2022", ko: "2022년 2학기" }],
+        },
+      ],
     },
   ],
 
+  /* One block per role (Reviewer, Area Chair, …), newest role first.
+   * Inside a role, list one venue per line with its years in ascending
+   * order; the venue whose year was added most recently goes on top. */
   service: [
     {
       role: { en: "Reviewer", ko: "리뷰어" },
-      detail: "International Conference on Machine Learning (ICML)",
-      year: "2026, 2027",
-    },
-    {
-      role: { en: "Reviewer", ko: "리뷰어" },
-      detail: "International Conference on Learning Representations (ICLR)",
-      year: "2027",
-    },
-    {
-      role: { en: "Reviewer", ko: "리뷰어" },
-      detail: "Conference on Neural Information Processing Systems (NeurIPS)",
-      year: "2026",
+      items: [
+        { name: "International Conference on Machine Learning (ICML)", year: "2026, 2027" },
+        { name: "International Conference on Learning Representations (ICLR)", year: "2027" },
+        { name: "Conference on Neural Information Processing Systems (NeurIPS)", year: "2026" },
+      ],
     },
   ],
 
@@ -485,11 +519,51 @@ const SITE = {
     },
   ],
 
+  /* ---------- Athlete (baseball career; last section; website only, not in the CV) ----------
+   * `story` is running text, one object per paragraph. `titles` has the
+   * same shape as `service`; an optional `note` is shown in red. */
+  athlete: {
+    story: [
+      {
+        en: "Before research, I spent my school years as an elite baseball player, training to become a professional. I pitched for Baemyung High School, a baseball powerhouse in Seoul, and kept up my studies alongside training as a student-athlete, which was uncommon at the time.",
+        ko: "연구를 시작하기 전에는 프로야구 선수를 꿈꾸며 엘리트 야구선수로 학창 시절을 보냈습니다. 서울의 야구 명문 배명고등학교에서 투수로 뛰었고, 당시로서는 드물게 “공부하는 학생선수”로서 훈련과 학업을 병행했습니다.",
+      },
+      {
+        en: "I pursued that goal until I graduated. I posted a 3.60 ERA in my senior season, and my last appearance was as the starting pitcher in the final of the 2019 KBSA President’s Cup, which my team won. When I was not selected in the professional draft, I entered university with a new goal: to become an AI researcher.",
+        ko: "고등학교를 졸업할 때까지 프로 진출을 목표로 선수 생활을 이어갔습니다. 3학년 시즌 평균자책점은 3.60이었고, 마지막 등판은 2019 대한야구소프트볼협회장기 전국고교야구대회 결승전 선발이었으며 팀은 우승했습니다. 프로 지명을 받지 못한 뒤, 인공지능 연구자라는 새로운 목표를 세우고 대학에 진학했습니다.",
+      },
+    ],
+    titles: [
+      {
+        role: { en: "Team Titles", ko: "팀 우승" },
+        items: [
+          {
+            name: { en: "KBSA President’s Cup National High School Baseball Championship", ko: "대한야구소프트볼협회장기 전국고교야구대회" },
+            year: "2019",
+            note: { en: "Starting pitcher in the final", ko: "결승전 선발투수" },
+          },
+          {
+            name: { en: "High School Baseball Weekend League, Second Half", ko: "고교야구 주말리그 후반기" },
+            year: "2019",
+          },
+          {
+            name: { en: "Seoul High School Baseball Fall League", ko: "서울특별시 고교야구 추계리그전" },
+            year: "2018",
+          },
+          {
+            name: { en: "Blue Dragon Flag National High School Baseball Championship", ko: "청룡기 전국고교야구선수권대회" },
+            year: "2017",
+          },
+        ],
+      },
+    ],
+  },
+
   footer: {
     copyright: "© 2026 Sumin Kim. All rights reserved.",
     sub: {
-      en: "Last updated September 28, 2026",
-      ko: "2026년 9월 28일 업데이트",
+      en: "Last updated December 3, 2026",
+      ko: "2026년 12월 3일 업데이트",
     },
   },
 };
