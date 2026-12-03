@@ -499,6 +499,7 @@
 
   document.getElementById("cv-button").href = SITE.config.cv;
   renderAll();
+  document.documentElement.classList.remove("lang-pending"); // set in index.html
   initTheme();
   initLang();
   initMenu();

@@ -92,6 +92,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* The static page is English. For a visitor who chose Korean, index.html
+   sets this class and main.js removes it once the text is switched. */
+.lang-pending body {
+  visibility: hidden;
+}
+
 img {
   max-width: 100%;
   display: block;

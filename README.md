@@ -1,16 +1,29 @@
 # smkim37.github.io
 
-Personal homepage of **Sumin Kim**: plain HTML, CSS, and JS with no build step.
+Personal homepage of **Sumin Kim**: plain HTML, CSS, and JS.
 Pushing to `main` deploys it through GitHub Pages at <https://sumin-kim.com>.
+
+After any edit, run this before pushing (needs Node.js, no packages):
+
+```bash
+node build.js
+```
+
+It writes the content of `js/data.js` into `index.html` as plain HTML and
+dates `sitemap.xml`. Browsers always render from `js/data.js`, so visitors
+see the latest content either way; search engines and AI tools, which often
+do not run JavaScript, read only what this step wrote.
 
 ## Structure
 
 | File | Role |
 | --- | --- |
 | `js/data.js` | All content. Edit this one. |
-| `index.html` | Page skeleton, section order, SEO meta |
+| `index.html` | Page skeleton, section order, SEO meta, and the static copy of the content |
 | `css/style.css` | Styles, light and dark themes |
 | `js/main.js` | Rendering, toggles, contents menu |
+| `build.js` | Writes the static copy into `index.html` and updates `sitemap.xml` |
+| `sitemap.xml`, `robots.txt` | For search engines |
 | `assets/` | Photo, CV PDF, favicon, link preview image, paper figures (`pubs/`), logos (`logos/`) |
 
 ## Editing content
@@ -22,6 +35,8 @@ and keep the newest item first.
 - `{ en: "...", ko: "..." }` switches with the language toggle.
 - HTML (`<b>`, `<a href>`) works only in news `text` and `profile.bio`.
   Everything else is plain text.
+- In `index.html`, the text inside `data-render` and `data-i18n` elements
+  is overwritten by `build.js`. Change it in `js/data.js`.
 
 ### Publications
 

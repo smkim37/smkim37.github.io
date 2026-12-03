@@ -27,5 +27,6 @@ Sumin Kim의 개인 홈페이지(빌드 없는 정적 사이트) 저장소다. �
 
 - 내용은 CV를 따라간다. CV를 먼저 고치고, 요청이 오면 `js/data.js`의 해당 배열에 같은 내용을 넣는다.
 - 예외는 맨 아래 Athlete 섹션(`js/data.js`의 `athlete`)이다. 홈페이지에만 있고 CV에는 넣지 않는다.
+- `js/data.js`, `js/main.js`, `index.html`을 고친 뒤에는 `node build.js`를 실행해 `index.html`의 정적 본문과 `sitemap.xml`을 갱신한다. `index.html`의 `data-render`, `data-i18n` 요소 안 글자는 이 스크립트가 덮어쓰므로 직접 고치지 않는다.
 - CV PDF나 링크 미리보기 이미지를 교체하거나 CSS, `main.js`를 고치면 README 절차대로 `?v=` 값을 함께 바꾼다.
 - 디자인: 서체는 IBM Plex Sans 하나만 쓰고, 빨간색은 수상이나 선정 같은 강조에만 쓴다. 가운뎃점(·)은 쓰지 않고, 브라우저 탭 제목은 `Sumin Kim`만 둔다.
