@@ -497,8 +497,8 @@ const SITE = {
         ko: "연구를 시작하기 전에는 프로야구 선수를 꿈꾸며 엘리트 야구선수로 학창 시절을 보냈습니다. 서울의 야구 명문 배명고등학교에서 투수로 뛰었고, 당시로서는 드물게 “공부하는 학생선수”로서 훈련과 학업을 병행했습니다.",
       },
       {
-        en: "I pursued that goal until I graduated. I posted a 3.60 ERA in my senior season, and my last appearance was as the starting pitcher in the final of the 2019 KBSA President’s Cup, which my team won. When I was not selected in the professional draft, I entered university with a new goal: to become an AI researcher.",
-        ko: "고등학교를 졸업할 때까지 프로 진출을 목표로 선수 생활을 이어갔습니다. 3학년 시즌 평균자책점은 3.60이었고, 마지막 등판은 2019 대한야구소프트볼협회장기 전국고교야구대회 결승전 선발이었으며 팀은 우승했습니다. 프로 지명을 받지 못한 뒤, 인공지능 연구자라는 새로운 목표를 세우고 대학에 진학했습니다.",
+        en: "I pursued that goal until I graduated. I posted a solid 3.60 ERA in my senior season, and my last appearance, as fate would have it, was as the starting pitcher in the final of the 2019 KBSA President’s Cup, where I helped my team win the title. Unfortunately, I was not selected in the professional draft, so I entered university and began a second life with a new goal: to become an AI researcher.",
+        ko: "고등학교를 졸업할 때까지 프로 진출을 목표로 선수 생활을 이어갔습니다. 3학년 시즌 평균자책점은 3.60으로 준수한 성적이었고, 마지막 등판은 공교롭게도 2019 대한야구소프트볼협회장기 전국고교야구대회 결승전 선발이었으며, 팀 우승에 기여했습니다. 아쉽게 프로 지명을 받지 못한 뒤, 인공지능 연구자라는 새로운 목표를 세우고 대학에 진학하며 제2의 삶을 시작했습니다.",
       },
     ],
     titles: [

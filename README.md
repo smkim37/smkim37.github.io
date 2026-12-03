@@ -71,7 +71,7 @@ Put the new file in `assets/` under the same name (`suminkim_cv.pdf`,
 `suminkim_image.jpg`). For the CV, also change the `?v=YYYYMMDD` value in
 `SITE.config.cv` (`js/data.js`) so visitors load the new PDF.
 
-The link preview image is `assets/og-image.png` (1200×630). When replacing
+The link preview image is `assets/og-image.jpg` (1200×630). When replacing
 it, change its `?v=` in the `og:image` and `twitter:image` tags in `index.html`.
 
 ## After a design change
