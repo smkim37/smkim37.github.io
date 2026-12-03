@@ -255,8 +255,8 @@ const SITE = {
       logo: "assets/logos/nrf.webp",
       period: { en: "Sep 2025 – Aug 2026", ko: "2025.09 – 2026.08" },
       desc: {
-        en: "Selected for the 2025 Basic Science Research Program funded by the National Research Foundation of Korea. Led a research project to develop a robust video summarization framework by fusing multimodal data.",
-        ko: "2025년 한국연구재단 기초연구사업에 선정되어, 멀티모달 데이터를 융합한 강건한 비디오 요약 프레임워크 개발 연구를 이끌었습니다.",
+        en: "Selected for the 2025 Basic Science Research Program of the National Research Foundation of Korea. Led a project to develop a robust multimodal video summarization framework.",
+        ko: "2025년 한국연구재단 기초연구사업에 선정되어, 강건한 멀티모달 비디오 요약 프레임워크 개발 연구를 이끌었습니다.",
       },
     },
     {

@@ -11,7 +11,7 @@ Pushing to `main` deploys it through GitHub Pages at <https://sumin-kim.com>.
 | `index.html` | Page skeleton, section order, SEO meta |
 | `css/style.css` | Styles, light and dark themes |
 | `js/main.js` | Rendering, toggles, contents menu |
-| `assets/` | Photo, CV PDF, favicon, paper figures (`pubs/`), logos (`logos/`) |
+| `assets/` | Photo, CV PDF, favicon, link preview image, paper figures (`pubs/`), logos (`logos/`) |
 
 ## Editing content
 
@@ -65,7 +65,7 @@ pipeline figure fits best. Save it about 900px wide as WebP in `assets/pubs/`.
 - The theme is light by default. A visitor's OS dark mode is ignored until
   they use the toggle, and the choice is saved per device.
 
-## Replacing the CV or photo
+## Replacing the CV, photo, or preview image
 
 Put the new file in `assets/` under the same name (`suminkim_cv.pdf`,
 `suminkim_image.jpg`). For the CV, also change the `?v=YYYYMMDD` value in
