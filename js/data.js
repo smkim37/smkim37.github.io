@@ -16,7 +16,7 @@ const SITE = {
   config: {
     myName: "Sumin Kim", // bolded automatically in author lists
     // Every CV link on the page uses this address. Change ?v= when the PDF is replaced.
-    cv: "assets/suminkim_cv.pdf?v=20261203b",
+    cv: "assets/suminkim_cv.pdf?v=20261203c",
   },
 
   /* ---------- UI labels (nav + section/sub-section titles) ---------- */
@@ -224,8 +224,8 @@ const SITE = {
       title: "Video Summarization Method and Computer Apparatus for the Same",
       inventors: "Sumin Kim, Hyemin Jeong, Mingu Kang, Yejin Kim, Yoori Oh, and Joonseok Lee",
       status: {
-        en: "Korean patent application filed May 2026 (application number pending)",
-        ko: "국내 특허 출원, 2026.05 (출원번호 부여 중)",
+        en: "Korean Patent Application No. 10-2026-0107737, filed Jun 2026",
+        ko: "국내 특허 출원 제10-2026-0107737호, 2026.06",
       },
     },
     {
