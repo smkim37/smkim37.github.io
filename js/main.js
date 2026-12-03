@@ -84,7 +84,9 @@
     const p = SITE.profile;
     container("heroName").textContent = t(p.name);
     container("heroTitle").textContent = t(p.title);
-    container("heroAffiliation").textContent = t(p.lab.name) + ", " + t(p.university);
+    // Two spans, so a narrow screen breaks the line after the comma
+    container("heroAffiliation").innerHTML =
+      "<span>" + esc(t(p.lab.name)) + ",</span> <span>" + esc(t(p.university)) + "</span>";
     container("heroContact").innerHTML =
       "<span>" + esc(t(p.location)) + "</span>" +
       '<span class="hero-email">' + esc(p.emailDisplay) + "</span>";

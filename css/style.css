@@ -368,6 +368,10 @@ main {
   color: var(--ink-2);
 }
 
+.hero-affiliation span {
+  display: inline-block; /* lab and university each stay whole */
+}
+
 .hero-contact {
   font-size: 0.9375rem;
   color: var(--ink-3);
@@ -863,11 +867,17 @@ main {
     font-size: 1.3125rem;
   }
 
+  /* Portrait on top, everything centred */
   .hero {
     flex-direction: column-reverse;
-    align-items: flex-start;
+    align-items: center;
     gap: 1.5rem;
     padding-top: 1.75rem;
+    text-align: center;
+  }
+
+  .hero-links {
+    justify-content: center;
   }
 
   .hero + .block {
