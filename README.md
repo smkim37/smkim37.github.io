@@ -3,7 +3,8 @@
 Personal homepage of **Sumin Kim**: plain HTML, CSS, and JS.
 Pushing to `main` deploys it through GitHub Pages at <https://sumin-kim.com>.
 
-After any edit, run this before pushing (needs Node.js, no packages):
+After editing `js/data.js`, `js/main.js`, or `index.html`, run this before
+pushing (needs Node.js, no packages):
 
 ```bash
 node build.js
@@ -65,6 +66,8 @@ pipeline figure fits best. Save it about 900px wide as WebP in `assets/pubs/`.
 
 - `news`: program admissions and paper acceptances only. `highlight: true`
   shows the text at full strength.
+- `talks`: the title in curly quotes, then `venue`, the host. They share one
+  line; a phone sets the host under the title.
 - `teaching`: one block per role. A course appears once; add a new semester
   to its `terms` (oldest first) and order courses by their most recent term.
 - `service`: one block per role. Years ascend, and the venue whose year was
@@ -75,6 +78,7 @@ pipeline figure fits best. Save it about 900px wide as WebP in `assets/pubs/`.
 - `fellowships`, `awards`, `athlete.titles`: an optional `note: { en, ko }`
   is shown in red. Red marks standout distinctions only.
 - `athlete` is the last section and exists only on the website, not in the CV.
+- `footer.sub`: the "Last updated" date. Change it along with the content.
 - Section order is set in `index.html`. Keep the `<section>` blocks and the
   contents menu list in the same order.
 - The theme is light by default. A visitor's OS dark mode is ignored until
@@ -89,12 +93,20 @@ Put the new file in `assets/` under the same name (`suminkim_cv.pdf`,
 The link preview image is `assets/og-image.jpg` (1200×630). When replacing
 it, change its `?v=` in the `og:image` and `twitter:image` tags in `index.html`.
 
-## After a design change
+## Changing the design
 
-`index.html` loads `css/style.css`, `js/data.js`, and `js/main.js` with a
-`?v=YYYYMMDD` value. Change all three whenever the stylesheet or `main.js`
-changes, so returning visitors never get a new page with old cached files.
-Content edits in `js/data.js` do not need it.
+The design rules are listed at the top of `css/style.css`.
+
+- **Cache.** `index.html` loads `css/style.css`, `js/data.js`, and
+  `js/main.js` with a `?v=YYYYMMDD` value. Change all three whenever the
+  stylesheet or `main.js` changes (add a letter for a second change on the
+  same day), so returning visitors never get a new page with old cached
+  files. Content edits in `js/data.js` do not need it.
+- **Phones.** Everything that differs on a phone is in the single
+  `@media (max-width: 40rem)` block of `css/style.css`: smaller type, the
+  portrait beside the name, text links without icons, and one-column lists
+  with the date last. The rules above that block are the tablet and desktop
+  layout, so a phone change made inside it leaves them as they are.
 
 ## Preview locally
 

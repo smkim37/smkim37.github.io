@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /* Writes the content of js/data.js into index.html as plain HTML, so search
  * engines and AI tools that do not run JavaScript read the whole page.
- * Run `node build.js` after editing js/data.js or index.html, before pushing.
+ * Run `node build.js` after editing js/data.js, js/main.js, or index.html,
+ * before pushing.
  *
  * It runs js/main.js against a stand-in document and copies what each
  * [data-render] and [data-i18n] element receives, so the static page is

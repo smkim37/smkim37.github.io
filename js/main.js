@@ -129,7 +129,7 @@
 
     const figure = p.image
       ? '<div class="pub-figure"><img src="' + esc(p.image) + '" alt="' +
-        esc(t(p.imageAlt) || "") + '" loading="lazy" decoding="async"></div>'
+        esc(t(p.imageAlt) || "") + '" loading="lazy" decoding="async" /></div>'
       : "";
 
     const toggle = abstract
@@ -197,14 +197,16 @@
    * `logo` puts the organisation's logo to the left of all the text.
    * `inline` follows the title on the same line in a lighter weight.
    * `date` may be an array (e.g. teaching terms): items are joined
-   * with commas and wrap between items, never inside one. */
+   * with commas and wrap between items, never inside one.
+   * On a phone the stylesheet stacks the same markup in one column:
+   * title, inline, sub / detail / note, then date and loc last. */
 
   function entry(o) {
     const dates = o.date ? [].concat(o.date) : [];
     return (
       '<li class="entry' + (o.strong ? " entry--strong" : "") + '">' +
       // The organisation is named in the text beside it, so the logo is decorative
-      (o.logo ? '<span class="entry-logo"><img src="' + esc(o.logo) + '" alt="" loading="lazy" /></span>' : "") +
+      (o.logo ? '<span class="entry-logo"><img src="' + esc(o.logo) + '" alt="" loading="lazy" decoding="async" /></span>' : "") +
       '<div class="entry-body">' +
       '<div class="entry-main">' +
       '<div class="entry-title">' + esc(o.title) +
@@ -299,7 +301,7 @@
 
   function renderTalks() {
     entryList("talks", SITE.talks.map(function (tk) {
-      // Title and host on one line, as in the CV
+      // Title and host on one line, as in the CV; a phone sets the host below
       return { title: t(tk.title), inline: t(tk.venue), date: t(tk.date) };
     }));
   }

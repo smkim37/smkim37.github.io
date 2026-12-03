@@ -8,7 +8,7 @@
  *  07. Publications
  *  08. Entry lists (education, experience, awards, teaching, ...)
  *  09. Footer & back-to-top
- *  10. Responsive
+ *  10. Responsive (tablets, then one block for phones)
  *  11. Reduced motion & print
  *
  * Design rules: one typeface, no gradients. Sections are separated
@@ -696,7 +696,8 @@ main {
   line-height: 1.4;
 }
 
-/* Text that continues the title line (the host of a talk) */
+/* Text that continues the title line (the host of a talk). main.js puts
+   the comma before it in .entry-comma, which the phone layout hides */
 .entry-inline {
   font-weight: 400;
   color: var(--ink-2);
