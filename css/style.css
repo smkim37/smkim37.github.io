@@ -340,7 +340,7 @@ main {
   align-items: flex-end;
   justify-content: space-between;
   gap: 2.5rem;
-  padding-top: 2.75rem;
+  padding-top: 1.75rem;
 }
 
 .hero + .block {
@@ -710,6 +710,12 @@ main {
   color: var(--ink-2);
 }
 
+/* Short rows (awards, activities, teaching): the lines under the title
+   sit right against it, so each item reads as one unit */
+.entry:not(.entry--strong) :is(.entry-sub, .entry-detail, .entry-note) {
+  margin-top: 0;
+}
+
 .entry-detail {
   color: var(--ink-3);
 }
@@ -881,7 +887,7 @@ main {
     flex-direction: column-reverse;
     align-items: center;
     gap: 1.5rem;
-    padding-top: 1.75rem;
+    padding-top: 1.25rem;
     text-align: center;
   }
 
