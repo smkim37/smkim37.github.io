@@ -16,7 +16,7 @@ const SITE = {
     siteUrl: "https://smkim37.github.io",
     myName: "Sumin Kim", // bolded automatically in author lists
     portrait: "assets/suminkim_image.jpg",
-    cv: "assets/suminkim_cv.pdf?v=20260928",
+    cv: "assets/suminkim_cv.pdf?v=20261203",
   },
 
   /* ---------- UI labels (nav + section/sub-section titles) ---------- */
@@ -95,7 +95,7 @@ const SITE = {
       { icon: "linkedin", label: "LinkedIn",       url: "https://www.linkedin.com/in/smkim37" },
       { icon: "github",   label: "GitHub",         url: "https://github.com/smkim37" },
       { icon: "scholar",  label: "Google Scholar", url: "https://scholar.google.com/citations?user=-CnUimcAAAAJ" },
-      { icon: "cv",       label: "CV",             url: "assets/suminkim_cv.pdf?v=20260928" },
+      { icon: "cv",       label: "CV",             url: "assets/suminkim_cv.pdf?v=20261203" },
     ],
   },
 
@@ -120,14 +120,15 @@ const SITE = {
   ],
 
   /* ---------- News (newest first; `highlight: true` = accent border)
-   * Keep this list focused: program admissions, paper acceptances,
-   * and reviewer service only. ---------- */
+   * Keep this list focused: program admissions and paper acceptances
+   * only (reviewer service goes in `service`, not here). ---------- */
   news: [
     {
       date: { en: "Sep 2026", ko: "2026.09" },
+      highlight: true,
       text: {
-        en: "Serving as a reviewer for ICLR 2027.",
-        ko: "ICLR 2027 리뷰어로 활동하고 있습니다.",
+        en: "<b>QLVSumm</b> is accepted to <b>NeurIPS 2026</b>!",
+        ko: "<b>QLVSumm</b> 논문이 <b>NeurIPS 2026</b>에 게재 승인되었습니다!",
       },
     },
     {
@@ -136,13 +137,6 @@ const SITE = {
       text: {
         en: "<b>TripleSumm</b> is accepted to <b>ICLR 2026</b>!",
         ko: "<b>TripleSumm</b> 논문이 <b>ICLR 2026</b>에 게재 승인되었습니다!",
-      },
-    },
-    {
-      date: { en: "2026", ko: "2026" },
-      text: {
-        en: "Serving as a reviewer for ICML 2026 and NeurIPS 2026.",
-        ko: "ICML 2026, NeurIPS 2026 리뷰어로 활동하고 있습니다.",
       },
     },
     {
@@ -171,7 +165,9 @@ const SITE = {
       venue: "Conference on Neural Information Processing Systems, 2026",
       venueTag: "NeurIPS 2026",
       award: null,
-      links: [],
+      links: [
+        { label: "Website", url: "https://rkdrn79.github.io/QLVSumm-page" },
+      ],
     },
     {
       id: "C2",
@@ -369,6 +365,11 @@ const SITE = {
   /* ---------- Talks, Teaching, Service, Activities ---------- */
   talks: [
     {
+      title: { en: "“Agentic AI in University Life”", ko: "“대학 생활에서의 Agentic AI”" },
+      venue: { en: "Seoul National University", ko: "서울대학교" },
+      date: { en: "Nov 2026", ko: "2026.11" },
+    },
+    {
       title: { en: "“Practical Workshop on AI Agent-Based SDD (40 Hours)”", ko: "“AI 에이전트 기반 SDD 실습 워크숍 (40시간)”" },
       venue: { en: "Hanwha Systems", ko: "한화시스템" },
       date: { en: "Aug 2026", ko: "2026.08" },
@@ -441,17 +442,17 @@ const SITE = {
   service: [
     {
       role: { en: "Reviewer", ko: "리뷰어" },
+      detail: "International Conference on Machine Learning (ICML)",
+      year: "2026, 2027",
+    },
+    {
+      role: { en: "Reviewer", ko: "리뷰어" },
       detail: "International Conference on Learning Representations (ICLR)",
       year: "2027",
     },
     {
       role: { en: "Reviewer", ko: "리뷰어" },
       detail: "Conference on Neural Information Processing Systems (NeurIPS)",
-      year: "2026",
-    },
-    {
-      role: { en: "Reviewer", ko: "리뷰어" },
-      detail: "International Conference on Machine Learning (ICML)",
       year: "2026",
     },
   ],

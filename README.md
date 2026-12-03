@@ -22,10 +22,9 @@ Items render in array order, so put the newest first.
 
 ### Add a news item
 
-By convention this list stays focused: program admissions, paper
-acceptances, and reviewer service only (no talks, patents, or awards —
-those have their own sections). Copy a block at the top of the `news`
-array:
+By convention this list stays focused: program admissions and paper
+acceptances only (no reviewer service, talks, patents, or awards — those
+have their own sections). Copy a block at the top of the `news` array:
 
 ```js
 {
