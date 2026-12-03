@@ -8,7 +8,7 @@ const SITE = {
   config: {
     myName: "Sumin Kim", // bolded automatically in author lists
     // Every CV link on the page uses this address. Change ?v= when the PDF is replaced.
-    cv: "assets/suminkim_cv.pdf?v=20261203d",
+    cv: "assets/suminkim_cv.pdf?v=20261203e",
   },
 
   ui: {
