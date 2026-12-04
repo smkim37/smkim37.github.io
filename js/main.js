@@ -372,17 +372,6 @@
     }));
   }
 
-  function renderPatents() {
-    entryList("patents", SITE.patents.map(function (pt) {
-      return {
-        strong: true,
-        title: pt.title,
-        sub: t(pt.status),
-        descHtml: esc(label("inventors")) + ": " + boldMyName(pt.inventors),
-      };
-    }));
-  }
-
   function renderWorkExperience() {
     entryList("workExperience", SITE.experience.map(function (e, i) {
       return {
@@ -410,6 +399,57 @@
         clip: "desc-project-" + i,
       };
     }));
+  }
+
+  function renderPatents() {
+    entryList("patents", SITE.patents.map(function (pt) {
+      return {
+        strong: true,
+        title: pt.title,
+        sub: t(pt.status),
+        descHtml: esc(label("inventors")) + ": " + boldMyName(pt.inventors),
+      };
+    }));
+  }
+
+  /* Academic services, teaching and team titles: one group per role, the
+     role on the left and its venues or courses as the usual rows beside it. */
+  function roleGroups(key, groups, toEntry) {
+    container(key).innerHTML = groups.map(function (g) {
+      return (
+        '<div class="role-group">' +
+        '<h3 class="role-name">' + esc(t(g.role)) + "</h3>" +
+        '<ul class="entries">' +
+        (g.items || []).map(function (it) { return entry(toEntry(it)); }).join("") +
+        "</ul></div>"
+      );
+    }).join("");
+  }
+
+  // A name with its years and, optionally, a distinction
+  function namedRow(it) {
+    return { title: t(it.name), date: t(it.year), note: t(it.note) };
+  }
+
+  function renderServices() {
+    roleGroups("services", SITE.service, namedRow);
+  }
+
+  function renderTalks() {
+    entryList("talks", SITE.talks.map(function (tk) {
+      // Title and host on one line, as in the CV; a phone sets the host below
+      return { title: t(tk.title), inline: t(tk.venue), date: t(tk.date) };
+    }));
+  }
+
+  function renderTeaching() {
+    roleGroups("teaching", SITE.teaching, function (c) {
+      return {
+        title: t(c.course),
+        sub: t(c.school),
+        date: c.terms.map(t),
+      };
+    });
   }
 
   // Fellowships and awards share one row shape
@@ -456,46 +496,6 @@
     });
   }
 
-  function renderTalks() {
-    entryList("talks", SITE.talks.map(function (tk) {
-      // Title and host on one line, as in the CV; a phone sets the host below
-      return { title: t(tk.title), inline: t(tk.venue), date: t(tk.date) };
-    }));
-  }
-
-  /* Teaching and academic services: one group per role, the role on the
-     left and its courses or venues as the usual rows beside it. */
-  function roleGroups(key, groups, toEntry) {
-    container(key).innerHTML = groups.map(function (g) {
-      return (
-        '<div class="role-group">' +
-        '<h3 class="role-name">' + esc(t(g.role)) + "</h3>" +
-        '<ul class="entries">' +
-        (g.items || []).map(function (it) { return entry(toEntry(it)); }).join("") +
-        "</ul></div>"
-      );
-    }).join("");
-  }
-
-  function renderTeaching() {
-    roleGroups("teaching", SITE.teaching, function (c) {
-      return {
-        title: t(c.course),
-        sub: t(c.school),
-        date: c.terms.map(t),
-      };
-    });
-  }
-
-  // A name with its years and, optionally, a distinction
-  function namedRow(it) {
-    return { title: t(it.name), date: t(it.year), note: t(it.note) };
-  }
-
-  function renderServices() {
-    roleGroups("services", SITE.service, namedRow);
-  }
-
   function renderActivities() {
     entryList("activities", SITE.activities.map(function (a) {
       return { title: t(a.role), sub: t(a.org), date: t(a.period) };
@@ -529,13 +529,13 @@
     renderNews();
     renderEducation();
     renderPublications();
-    renderPatents();
     renderWorkExperience();
     renderProjects();
-    renderHonors();
+    renderPatents();
+    renderServices();
     renderTalks();
     renderTeaching();
-    renderServices();
+    renderHonors();
     renderActivities();
     renderAthlete();
     renderFooter();

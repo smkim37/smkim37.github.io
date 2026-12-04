@@ -70,18 +70,18 @@ since the frame adds its own, and save it about 900px wide as WebP in
   `highlight: true` shows the text at full strength. The newest four are
   shown and the Show more button opens the rest; the number is
   `config.newsShown`.
-- `talks`: the title in curly quotes, then `venue`, the host. They share one
-  line; a phone sets the host under the title.
-- `teaching`: one block per role. A course appears once; add a new semester
-  to its `terms` (oldest first) and order courses by their most recent term.
-- `service`: one block per role. Years ascend, and the venue whose year was
-  added most recently goes on top.
 - `education`, `experience`, `projects`: optional
   `logo: "assets/logos/name.webp"`. Crop it tightly to the mark, about 170px
   wide, on a transparent or white background.
 - `experience`, `projects`: a `desc` that does not fit on one line of the
   visitor's screen (two lines on a phone) is cut there, with a Show more
   button for the rest. The line counts are `--clip-lines` in `css/style.css`.
+- `service`: one block per role. Years ascend, and the venue whose year was
+  added most recently goes on top.
+- `talks`: the title in curly quotes, then `venue`, the host. They share one
+  line; a phone sets the host under the title.
+- `teaching`: one block per role. A course appears once; add a new semester
+  to its `terms` (oldest first) and order courses by their most recent term.
 - `fellowships`, `awards`, `athlete.titles`: an optional `note: { en, ko }`
   is shown in red. Red marks standout distinctions only.
 - `fellowships`, `awards`: `selected: true` marks the items shown at first.
@@ -130,9 +130,10 @@ The design rules are listed at the top of `css/style.css`.
 - **Phones.** Everything that differs on a phone is in the single
   `@media (max-width: 40rem)` block of `css/style.css`: smaller type, the
   portrait beside the name, text links without icons, a rule under each
-  section title, and one-column lists with the date last (a reviewed venue or
-  a team title keeps its year at the right). The rules above that block are the tablet and desktop
-  layout, so a phone change made inside it leaves them as they are.
+  section title, and one-column lists with the date last (a reviewed venue
+  or a team title keeps its year at the right). The rules above that block
+  are the tablet and desktop layout, so a phone change made inside it leaves
+  them as they are.
 
 ## Preview locally
 

@@ -12,12 +12,12 @@
  *      for phones)
  *  11. Reduced motion & print
  *
- * Design rules: one typeface, no gradients. Sections are separated
- * by space; from Education on, a short grey line marks the middle of
- * that space, and a phone adds a rule under each section title.
- * Hierarchy comes from weight and ink strength
- * (--ink > --ink-2 > --ink-3). The accent color is reserved for
- * things you can click; red (--key) marks standout distinctions only.
+ * Design rules: one typeface, no gradients. Sections are separated by
+ * space; from Education on, a short grey line marks the middle of that
+ * space, and a phone adds a rule under each section title. Hierarchy
+ * comes from weight and ink strength (--ink > --ink-2 > --ink-3). The
+ * accent color is reserved for things you can click; red (--key) marks
+ * standout distinctions only.
  *
  * Scale: type and spacing are in rem, so the root size sets the scale of
  * the whole page: 92% of the reader's own text size, 90% on a phone.
@@ -951,7 +951,6 @@ section.block + section.block::before {
   border: 0;
   background: transparent;
   color: var(--ink-3); /* quieter than the text it follows */
-  font: inherit;
   white-space: nowrap;
 }
 
@@ -1178,10 +1177,15 @@ section.block + section.block::before {
    in the upper half of the window, as plain text on a vertical line. The
    current section is in full ink, and so is its part of the line. The
    list stands up to 4rem clear of the column where the window has the
-   room. The menu button is not needed */
+   room. The menu button is not needed, and its place in the header row
+   closes up, so the row still ends on the column's edge */
 @media (min-width: 78rem) {
   .hdr-btn--menu {
     display: none;
+  }
+
+  .menu {
+    display: contents;
   }
 
   .site-nav {
@@ -1550,9 +1554,9 @@ section.block + section.block::before {
     border-bottom: 1px solid var(--rule);
   }
 
-  /* A row that is a name and its year, with no organisation under it (a venue
-     reviewed for, a team title), keeps the year at the right of the
-     name's first line, as on a wide screen */
+  /* A row that is a name and its year, with no organisation under it (a
+     venue reviewed for, a team title), keeps the year at the right of
+     the name's first line, as on a wide screen */
   .role-group .entry-body:not(:has(.entry-sub)) {
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: 1rem;
