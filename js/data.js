@@ -9,6 +9,8 @@ const SITE = {
     myName: "Sumin Kim", // bolded automatically in author lists
     // Every CV link on the page uses this address. Change ?v= when the PDF is replaced.
     cv: "assets/suminkim_cv.pdf?v=20261203e",
+    // News shows this many of the newest items; the Show more button opens the rest.
+    newsShown: 4,
   },
 
   ui: {
@@ -34,6 +36,8 @@ const SITE = {
       tocTitle:    { en: "Contents",                   ko: "목차" },
       interests:   { en: "Research interests",         ko: "연구 분야" },
       abstract:    { en: "Abstract",                   ko: "초록" },
+      newsMore:    { en: "Show more",                  ko: "더보기" },
+      newsLess:    { en: "Show less",                  ko: "접기" },
       eqContrib:   { en: "* equal contribution",       ko: "* 공동 1저자" },
       corresp:     { en: "† corresponding author",     ko: "† 교신저자" },
       inventors:   { en: "Inventors",                  ko: "발명자" },

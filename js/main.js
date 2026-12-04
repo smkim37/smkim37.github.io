@@ -1,5 +1,6 @@
 /* Renders the content in js/data.js and wires up the theme and language
- * toggles, the contents menu, the abstracts, and the back-to-top button.
+ * toggles, the contents menu, the panels that open in place (abstracts,
+ * earlier news), and the back-to-top button.
  * Content changes go in js/data.js, not here. */
 
 (function () {
@@ -9,8 +10,8 @@
 
   let lang = localStorage.getItem("lang") || "en";
 
-  // Publications whose abstract is open (kept across language switches).
-  const openAbstracts = new Set();
+  // Ids of the panels that are open (kept across language switches).
+  const openPanels = new Set();
 
   // Translate: {en, ko} objects are language-switched, plain values pass through.
   function t(v) {
@@ -58,6 +59,42 @@
       '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>',
   };
 
+  /* ---------- panels that open in place ----------
+   * A button and the panel it opens, tied by the panel's id. `cls` is the
+   * class that gives each its look. */
+
+  // With `openText`, the button reads `text` while closed and `openText` while open
+  function expander(id, cls, text, openText) {
+    return (
+      '<button class="expander ' + cls + '" type="button" aria-expanded="' + openPanels.has(id) +
+      '" aria-controls="' + id + '">' +
+      (openText
+        ? '<span class="when-closed">' + esc(text) + '</span><span class="when-open">' + esc(openText) + "</span>"
+        : esc(text)) +
+      ICONS.chevron + "</button>"
+    );
+  }
+
+  function expandable(id, cls, html) {
+    return (
+      '<div class="expandable ' + cls + (openPanels.has(id) ? " is-open" : "") + '" id="' + id + '">' +
+      '<div class="expandable-inner">' + html + "</div></div>"
+    );
+  }
+
+  function initExpanders() {
+    document.querySelector("main").addEventListener("click", function (e) {
+      const btn = e.target.closest(".expander");
+      if (!btn) return;
+      const id = btn.getAttribute("aria-controls");
+      const open = !openPanels.has(id);
+      btn.setAttribute("aria-expanded", String(open));
+      document.getElementById(id).classList.toggle("is-open", open);
+      if (open) openPanels.add(id);
+      else openPanels.delete(id);
+    });
+  }
+
   /* ---------- hero / about ---------- */
 
   function profileLinks(links, withIcons) {
@@ -102,10 +139,10 @@
 
   /* ---------- news ---------- */
 
-  function renderNews() {
-    container("news").innerHTML =
+  function newsList(items) {
+    return (
       '<ul class="news">' +
-      SITE.news.map(function (n) {
+      items.map(function (n) {
         return (
           '<li class="news-item' + (n.highlight ? " is-key" : "") + '">' +
           '<span class="news-date">' + esc(t(n.date)) + "</span>" +
@@ -113,7 +150,20 @@
           "</li>"
         );
       }).join("") +
-      "</ul>";
+      "</ul>"
+    );
+  }
+
+  // The newest items; the rest open under them, above the Show more button
+  function renderNews() {
+    const shown = SITE.config.newsShown;
+    const earlier = SITE.news.slice(shown);
+    container("news").innerHTML =
+      newsList(SITE.news.slice(0, shown)) +
+      (earlier.length
+        ? expandable("news-earlier", "news-earlier", newsList(earlier)) +
+          expander("news-earlier", "news-more", label("newsMore"), label("newsLess"))
+        : "");
   }
 
   /* ---------- publications ---------- */
@@ -125,17 +175,14 @@
   function pubItem(p, i) {
     const key = pubKey(p, i);
     const abstract = t(p.abstract);
-    const open = openAbstracts.has(key);
+    const panel = "abstract-" + key;
 
     const figure = p.image
       ? '<div class="pub-figure"><img src="' + esc(p.image) + '" alt="' +
         esc(t(p.imageAlt) || "") + '" loading="lazy" decoding="async" /></div>'
       : "";
 
-    const toggle = abstract
-      ? '<button class="pub-toggle" type="button" data-key="' + key + '" aria-expanded="' + open +
-        '" aria-controls="abstract-' + key + '">' + esc(label("abstract")) + ICONS.chevron + "</button>"
-      : "";
+    const toggle = abstract ? expander(panel, "pub-toggle", label("abstract")) : "";
 
     // Venue tag, Abstract button, then any distinction, on one row
     const tags = p.venueTag || p.award || toggle
@@ -163,10 +210,7 @@
       tags +
       (links ? '<div class="pub-actions">' + links + "</div>" : "") +
       "</div>" +
-      (abstract
-        ? '<div class="pub-abstract' + (open ? " is-open" : "") + '" id="abstract-' + key + '">' +
-          '<div class="pub-abstract-inner"><p>' + esc(abstract) + "</p></div></div>"
-        : "") +
+      (abstract ? expandable(panel, "pub-abstract", "<p>" + esc(abstract) + "</p>") : "") +
       "</article>"
     );
   }
@@ -175,18 +219,6 @@
     container("pubLegend").innerHTML =
       "<span>" + esc(label("eqContrib")) + "</span><span>" + esc(label("corresp")) + "</span>";
     container("publications").innerHTML = SITE.publications.map(pubItem).join("");
-  }
-
-  function initAbstracts() {
-    container("publications").addEventListener("click", function (e) {
-      const btn = e.target.closest(".pub-toggle");
-      if (!btn) return;
-      const open = btn.getAttribute("aria-expanded") !== "true";
-      btn.setAttribute("aria-expanded", String(open));
-      document.getElementById(btn.getAttribute("aria-controls")).classList.toggle("is-open", open);
-      if (open) openAbstracts.add(btn.dataset.key);
-      else openAbstracts.delete(btn.dataset.key);
-    });
   }
 
   /* ---------- entry lists ----------
@@ -507,6 +539,6 @@
   initLang();
   initMenu();
   initSpy();
-  initAbstracts();
+  initExpanders();
   initTopBtn();
 })();

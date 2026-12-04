@@ -326,6 +326,45 @@ main {
   color: var(--key);
 }
 
+/* A button that opens something in place (an abstract, earlier news).
+   Its chevron turns over while the panel is open, and a button with two
+   labels shows the one for its state */
+.expander {
+  cursor: pointer;
+}
+
+.expander svg {
+  transition: transform 0.15s ease;
+}
+
+.expander[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.expander[aria-expanded="false"] .when-open,
+.expander[aria-expanded="true"] .when-closed {
+  display: none;
+}
+
+/* What the button opens: it grows from nothing to its own height */
+.expandable {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.expandable.is-open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.2s ease, visibility 0s;
+}
+
+.expandable-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
 /* Every line under a title (authors, venue, organisation, description)
    shares one size and sits the same distance below the line above it.
    Lines that wrap inside one are set tighter than that distance, so a
@@ -506,6 +545,36 @@ main {
   color: var(--ink);
 }
 
+/* The earlier items carry on from the list above, under the same hairline */
+.news-earlier .news {
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--rule);
+}
+
+/* Show more / Show less: the last row of the list, under the same
+   hairline. No box: the words sit in line with the text, in the colour of
+   a link, and the whole row takes the click */
+.news-more {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  width: 100%;
+  margin: 0.6rem 0 -0.6rem;
+  padding: 0.6rem 0 0.6rem 7.5rem; /* the date column and its gap */
+  border: 0;
+  border-top: 1px solid var(--rule);
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.news-more:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 /* ===== 07. Publications ===== */
 .pub {
   display: grid;
@@ -602,20 +671,11 @@ main {
   background: transparent;
   color: var(--ink);
   font-weight: 500;
-  cursor: pointer;
 }
 
 .pub-toggle:hover,
 .pub-toggle[aria-expanded="true"] {
   border-color: var(--ink);
-}
-
-.pub-toggle svg {
-  transition: transform 0.15s ease;
-}
-
-.pub-toggle[aria-expanded="true"] svg {
-  transform: rotate(180deg);
 }
 
 .pub-actions {
@@ -640,21 +700,6 @@ main {
 /* Abstract: opens in place, across the full width of the entry */
 .pub-abstract {
   grid-column: 1 / -1;
-  display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
-  transition: grid-template-rows 0.2s ease, visibility 0s linear 0.2s;
-}
-
-.pub-abstract.is-open {
-  grid-template-rows: 1fr;
-  visibility: visible;
-  transition: grid-template-rows 0.2s ease, visibility 0s;
-}
-
-.pub-abstract-inner {
-  min-height: 0;
-  overflow: hidden;
 }
 
 .pub-abstract p {
@@ -1061,6 +1106,10 @@ main {
     column-gap: 0.75rem;
   }
 
+  .news-more {
+    padding-left: 5.25rem;
+  }
+
   /* The text is a step smaller; the date keeps its size. No single word
      is left alone on the last line, and browsers without `pretty` fall
      back to lines of even length */
@@ -1194,12 +1243,12 @@ main {
 @media print {
   .site-header,
   .skip-link,
-  .pub-toggle,
+  .expander,
   .back-to-top {
     display: none;
   }
 
-  .pub-abstract {
+  .expandable {
     grid-template-rows: 1fr;
     visibility: visible;
   }
