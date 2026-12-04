@@ -59,8 +59,10 @@ and keep the newest item first.
 },
 ```
 
-The figure sits in a 5:2 frame and is never cropped, so a wide teaser or
-pipeline figure fits best. Save it about 900px wide as WebP in `assets/pubs/`.
+The frame takes the figure's own shape and never crops it; a wide teaser or
+pipeline figure, around 5:2, fits best. Trim any blank margin off the figure,
+since the frame adds its own, and save it about 900px wide as WebP in
+`assets/pubs/`.
 
 ### Section notes
 
@@ -104,8 +106,8 @@ The design rules are listed at the top of `css/style.css`.
   files. Content edits in `js/data.js` do not need it.
 - **Phones.** Everything that differs on a phone is in the single
   `@media (max-width: 40rem)` block of `css/style.css`: smaller type, the
-  portrait beside the name, text links without icons, and one-column lists
-  with the date last. The rules above that block are the tablet and desktop
+  portrait beside the name, text links without icons, a rule under each
+  section title, and one-column lists with the date last. The rules above that block are the tablet and desktop
   layout, so a phone change made inside it leaves them as they are.
 
 ## Preview locally
