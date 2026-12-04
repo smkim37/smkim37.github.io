@@ -8,7 +8,7 @@ const SITE = {
   config: {
     myName: "Sumin Kim", // bolded automatically in author lists
     // Every CV link on the page uses this address. Change ?v= when the PDF is replaced.
-    cv: "assets/suminkim_cv.pdf?v=20261205",
+    cv: "assets/suminkim_cv.pdf?v=20261205b",
     // News shows this many of the newest items; the Show more button opens the rest.
     newsShown: 4,
   },

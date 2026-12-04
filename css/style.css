@@ -263,7 +263,8 @@ button {
   display: block;
 }
 
-/* Contents menu: drops below its button */
+/* Contents menu: drops below its button, its right side on the edge of
+   the page column */
 .menu {
   position: relative;
 }
@@ -272,7 +273,7 @@ button {
   display: none;
   position: absolute;
   top: calc(100% + 0.5rem);
-  right: 0;
+  right: 0.65rem;
   width: 15.5rem;
   max-height: calc(100vh - var(--header-h) - 1.5rem);
   overflow-y: auto;
@@ -1036,7 +1037,8 @@ section.block + section.block::before {
 
 /* ===== 09. Footer & back-to-top ===== */
 /* The band stands as far from the last section as two sections stand
-   from each other */
+   from each other. Inside, the lines and links have more room than the
+   rows of the page: the band closes the page and is not read in a row */
 .site-footer {
   margin-top: calc(2 * var(--gap-divide));
   background: var(--footer-bg);
@@ -1045,18 +1047,18 @@ section.block + section.block::before {
 .footer-inner {
   max-width: var(--page-w);
   margin-inline: auto;
-  padding: 2rem var(--pad) 2.25rem;
+  padding: 3rem var(--pad);
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem 2.5rem;
+  gap: 1.5rem 3rem;
   font-size: 0.875rem;
   color: var(--ink-3);
 }
 
 .footer-copyright {
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.5rem;
   font-size: 0.9375rem;
   font-weight: 500;
   color: var(--ink);
@@ -1065,7 +1067,7 @@ section.block + section.block::before {
 .footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 1.5rem;
+  gap: 0.75rem 2rem;
 }
 
 .back-to-top {
@@ -1183,7 +1185,7 @@ section.block + section.block::before {
   }
 
   .site-nav {
-    --nav-top: max(calc(var(--header-h) + 2rem), 20vh);
+    --nav-top: max(calc(var(--header-h) + 2rem), 16vh);
     display: block;
     position: fixed;
     top: var(--nav-top);
@@ -1226,7 +1228,7 @@ section.block + section.block::before {
    the page column. The footer keeps its links above the button */
 @media (max-width: 60rem) {
   .footer-inner {
-    padding-bottom: 3.5rem;
+    padding-bottom: 4.5rem;
   }
 }
 
@@ -1275,6 +1277,11 @@ section.block + section.block::before {
     bottom: 1rem;
     width: 3rem;
     height: 3rem;
+  }
+
+  /* Fourteen rows in the menu: a little closer, so the list is short */
+  .site-nav a {
+    padding-block: 0.45rem;
   }
 
   /* In one long column the sections run together, so each title sits on
@@ -1558,7 +1565,11 @@ section.block + section.block::before {
   }
 
   .footer-inner {
-    padding-bottom: 5rem; /* room for the back-to-top button */
+    padding-bottom: 5.5rem; /* room for the back-to-top button */
+  }
+
+  .footer-links {
+    column-gap: 1.5rem; /* the five links stay in one row */
   }
 }
 
