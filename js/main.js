@@ -119,9 +119,12 @@
     const p = SITE.profile;
     container("heroName").textContent = t(p.name);
     container("heroTitle").textContent = t(p.title);
-    // Two spans, so a narrow screen breaks the line after the comma
+    // Two spans, so the line breaks only between the lab and the university.
+    // The comma has its own element so a phone, which sets the university on
+    // its own line, can drop it
     container("heroAffiliation").innerHTML =
-      "<span>" + esc(t(p.lab)) + ",</span> <span>" + esc(t(p.university)) + "</span>";
+      "<span>" + esc(t(p.lab)) + '<span class="hero-comma">,</span></span> <span>' +
+      esc(t(p.university)) + "</span>";
     container("heroContact").innerHTML =
       "<span>" + esc(t(p.location)) + "</span>" +
       '<span class="hero-email">' + esc(p.emailDisplay) + "</span>";
