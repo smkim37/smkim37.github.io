@@ -614,31 +614,74 @@
     });
   }
 
-  /* ---------- scrollspy: marks the current section in the menu ---------- */
+  /* ---------- scrollspy: marks the current section in the contents ---------- */
 
   function initSpy() {
-    const links = {};
-    document.querySelectorAll('.site-nav a[href^="#"]').forEach(function (a) {
-      links[a.getAttribute("href").slice(1)] = a;
+    const links = Array.from(document.querySelectorAll('.site-nav a[href^="#"]'));
+    const sections = links.map(function (a) {
+      return document.getElementById(a.getAttribute("href").slice(1));
+    });
+    let held = false; // a section chosen from the contents stays marked while the page moves to it
+    let holdTimer = 0;
+
+    function mark(current) {
+      links.forEach(function (a, i) {
+        a.classList.toggle("active", i === current);
+        if (i === current) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      });
+    }
+
+    // A section is current from a little before its title comes up to where
+    // a jump from the contents brings it, when little of the section before
+    // it is left in view. The last sections cannot come up that far, so
+    // their moments are spread over the scrolling that is left, and the last
+    // one is current when the page ends.
+    function sync() {
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || header.offsetHeight;
+      const jump = sections.map(function (s) {
+        return s.getBoundingClientRect().top + y - pad; // where a jump brings the page
+      });
+      const last = jump.length - 1;
+      let reach = last;
+      while (reach > 0 && jump[reach] > max) reach--;
+      let current = 0;
+      jump.forEach(function (to, i) {
+        const from =
+          i > reach
+            ? jump[reach] + ((to - jump[reach]) * (max - jump[reach])) / (jump[last] - jump[reach])
+            : to - 100;
+        if (from <= y + 1) current = i;
+      });
+      mark(current);
+    }
+
+    function moved() {
+      if (held) hold(); // still on its way there
+      else sync();
+    }
+
+    function hold() {
+      held = true;
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(function () {
+        held = false;
+      }, 150);
+    }
+
+    document.getElementById("site-nav").addEventListener("click", function (e) {
+      const i = links.indexOf(e.target.closest("a"));
+      if (i < 0) return;
+      mark(i);
+      hold();
     });
 
-    const spy = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting && links[entry.target.id]) {
-            Object.keys(links).forEach(function (id) {
-              links[id].classList.remove("active");
-            });
-            links[entry.target.id].classList.add("active");
-          }
-        });
-      },
-      { rootMargin: "-15% 0px -75% 0px" }
-    );
-
-    document.querySelectorAll("main section[id]").forEach(function (s) {
-      spy.observe(s);
-    });
+    window.addEventListener("scroll", moved, { passive: true });
+    window.addEventListener("resize", moved);
+    new ResizeObserver(moved).observe(document.querySelector("main")); // a list opened, the language changed
+    sync();
   }
 
   /* ---------- back-to-top ---------- */

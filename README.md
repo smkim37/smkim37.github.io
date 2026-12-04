@@ -114,10 +114,17 @@ The design rules are listed at the top of `css/style.css`.
   files. Content edits in `js/data.js` do not need it.
 - **Scale.** Type and spacing are in rem, so `html { font-size: 92% }` sets
   the scale of the whole page (90% in the phone block). Vertical spacing in
-  the page column comes from the six `--gap-*` values at the top of
+  the page column comes from the seven `--gap-*` values at the top of
   `css/style.css`: change one to tighten or loosen every place it is used.
-  Three of them (`--gap-section`, `--gap-head`, `--gap-row`) have a smaller
-  value for phones in the phone block.
+  Four of them (`--gap-section`, `--gap-divide`, `--gap-head`, `--gap-row`)
+  have a smaller value for phones in the phone block.
+- **Section lines.** From Education on, a short grey line stands in the
+  middle of the space between two sections; `--gap-divide` is the space on
+  each side of it. A section added to `index.html` gets its line by itself.
+- **Contents.** On a window at least 78rem (1248px) wide the contents stand
+  open at the right of the page column and mark the current section. Below
+  that width they open from the Contents button in the header. Both are the
+  same list in `index.html`.
 - **Touch.** Larger tap areas for fingers, on phones and tablets alike, are
   in the `@media (pointer: coarse)` block.
 - **Phones.** Everything that differs on a phone is in the single

@@ -44,7 +44,7 @@ const context = vm.createContext({
   localStorage: { getItem: () => null }, // no saved language, so English
   window: { addEventListener: noop, scrollY: 0 },
   getComputedStyle: () => ({ getPropertyValue: () => "" }),
-  IntersectionObserver: class {
+  ResizeObserver: class {
     observe() {}
   },
   document: {
