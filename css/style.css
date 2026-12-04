@@ -1277,18 +1277,24 @@ main {
     margin-top: 0;
   }
 
-  /* The tag row and the links share a line when both fit */
-  .pub-body {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    column-gap: 1rem;
+  /* Under the venue, each on a line of its own: the tag and Abstract, any
+     distinction, then the links. A line of text carries space above and
+     below its letters and a box does not, so the gaps differ in order
+     that the space seen between the lines is the same */
+  .pub-tags {
+    row-gap: 0.5rem;
   }
 
-  .pub-title,
-  .pub-authors,
-  .pub-venue {
-    width: 100%;
+  .pub-tags .distinction {
+    flex-basis: 100%;
+  }
+
+  .pub-actions {
+    margin-top: 0.5rem;
+  }
+
+  .pub-tags:has(.distinction) + .pub-actions {
+    margin-top: 0.125rem;
   }
 
   .entry {
