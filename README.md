@@ -66,8 +66,8 @@ since the frame adds its own, and save it about 900px wide as WebP in
 
 ### Section notes
 
-- `news`: program admissions and paper acceptances only. `highlight: true`
-  shows the text at full strength.
+- `news`: program admissions, paper acceptances, and reviewer service only.
+  `highlight: true` shows the text at full strength.
 - `talks`: the title in curly quotes, then `venue`, the host. They share one
   line; a phone sets the host under the title.
 - `teaching`: one block per role. A course appears once; add a new semester

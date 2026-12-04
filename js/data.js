@@ -101,7 +101,7 @@ const SITE = {
     },
   ],
 
-  /* Program admissions and paper acceptances only.
+  /* Program admissions, paper acceptances, and reviewer service only.
    * `highlight: true` shows the text at full strength. */
   news: [
     {
@@ -110,6 +110,13 @@ const SITE = {
       text: {
         en: "<b>QLVSumm</b> is accepted to <b>NeurIPS 2026</b>!",
         ko: "<b>QLVSumm</b> 논문이 <b>NeurIPS 2026</b>에 게재 승인되었습니다!",
+      },
+    },
+    {
+      date: { en: "Sep 2026", ko: "2026.09" },
+      text: {
+        en: "Serving as a reviewer for <b>NeurIPS</b>, <b>ICLR</b>, and <b>ICML</b>, the top-tier machine learning conferences.",
+        ko: "머신러닝 분야를 대표하는 탑티어 학회 <b>NeurIPS</b>, <b>ICLR</b>, <b>ICML</b>의 리뷰어로 활동하게 되었습니다.",
       },
     },
     {
@@ -530,8 +537,8 @@ const SITE = {
   footer: {
     copyright: "© 2026 Sumin Kim. All rights reserved.",
     sub: {
-      en: "Last updated December 3, 2026",
-      ko: "2026년 12월 3일 업데이트",
+      en: "Last updated December 4, 2026",
+      ko: "2026년 12월 4일 업데이트",
     },
   },
 };
