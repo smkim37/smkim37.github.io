@@ -882,6 +882,58 @@ main {
   max-width: var(--prose-w);
 }
 
+/* A description is shown on this many lines. main.js cuts a longer one at
+   a word and marks it .is-clipped: the words past the cut are in .clip-rest,
+   and Show more follows the text on the same line. Print gets the whole
+   text and no button */
+.clip {
+  --clip-lines: 1;
+}
+
+.clip-more {
+  position: relative;
+  display: none;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-3); /* quieter than the text it follows */
+  font: inherit;
+  white-space: nowrap;
+}
+
+.clip-more:hover,
+.clip-more:focus-visible {
+  color: var(--ink);
+}
+
+/* Taller to the touch than the line it sits in */
+.clip-more::after {
+  content: "";
+  position: absolute;
+  inset: -0.5rem 0;
+}
+
+.clip-more:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media screen {
+  .clip:not(.is-open) .clip-rest {
+    display: none;
+  }
+
+  .clip.is-clipped:not(.is-open) .clip-head::after {
+    content: "\2026";
+  }
+
+  .clip.is-clipped .clip-more {
+    display: inline-flex;
+  }
+}
+
 /* Organisation logos: every logo is the same width, set on the left
    with no frame. Short marks are centred in a square slot so their
    middles line up */
@@ -1037,8 +1089,7 @@ main {
   /* The smallest text stops here */
   .block-note,
   .tag,
-  .pub-toggle,
-  .view-switch button {
+  .pub-toggle {
     font-size: 0.875rem;
   }
 
@@ -1058,10 +1109,18 @@ main {
     font-size: 1.25rem;
   }
 
-  /* Selected / All takes its own line under the title, above the rule */
-  .view-switch {
-    flex-basis: 100%;
-    margin-block: 0.3rem 0.15rem;
+  /* Selected / All stays on the title's line. To fit beside the longest
+     title on a 360px screen, the gap and the boxes are tighter and their
+     type follows the screen width, down to less than the smallest text
+     elsewhere. On a narrower screen still, it drops under the title */
+  .block-head:has(.view-switch) {
+    column-gap: 0.5rem;
+  }
+
+  .view-switch button {
+    height: 1.5rem;
+    padding: 0 0.4em;
+    font-size: clamp(0.72rem, 3.05vw, 0.875rem);
   }
 
   /* Portrait on the left, name and affiliation beside it, links across
@@ -1260,6 +1319,11 @@ main {
   /* Short rows keep their lines right against each other */
   .entry:not(.entry--strong) .entry-side {
     margin-top: 0;
+  }
+
+  /* One line of a description holds only a few words here */
+  .clip {
+    --clip-lines: 2;
   }
 
   /* The host of a talk takes its own line under the title, set like the

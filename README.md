@@ -79,6 +79,9 @@ since the frame adds its own, and save it about 900px wide as WebP in
 - `education`, `experience`, `projects`: optional
   `logo: "assets/logos/name.webp"`. Crop it tightly to the mark, about 170px
   wide, on a transparent or white background.
+- `experience`, `projects`: a `desc` that does not fit on one line of the
+  visitor's screen (two lines on a phone) is cut there, with a Show more
+  button for the rest. The line counts are `--clip-lines` in `css/style.css`.
 - `fellowships`, `awards`, `athlete.titles`: an optional `note: { en, ko }`
   is shown in red. Red marks standout distinctions only.
 - `fellowships`, `awards`: `selected: true` marks the items shown at first.

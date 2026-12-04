@@ -165,7 +165,7 @@
       newsList(SITE.news.slice(0, shown)) +
       (earlier.length
         ? expandable("news-earlier", "news-earlier", newsList(earlier)) +
-          expander("news-earlier", "news-more", label("newsMore"), label("newsLess"))
+          expander("news-earlier", "news-more", label("showMore"), label("showLess"))
         : "");
   }
 
@@ -236,6 +236,76 @@
    * On a phone the stylesheet stacks the same markup in one column:
    * title, inline, sub / detail / note, then date and loc last. */
 
+  // A description that fitClips() cuts when it is long. All of it starts in
+  // .clip-head; the cut moves what is past it into .clip-rest.
+  function clip(id, text) {
+    return (
+      '<p class="entry-desc clip' + (openPanels.has(id) ? " is-open" : "") + '" id="' + id + '">' +
+      '<span class="clip-head">' + esc(text) + '</span><span class="clip-rest"></span> ' +
+      expander(id, "clip-more", label("showMore"), label("showLess")) + "</p>"
+    );
+  }
+
+  // Cuts each description that takes more lines than the stylesheet allows
+  // (--clip-lines: one, or two on a phone): at a word, as far along as lets
+  // "… Show more" end on the last of those lines. Where that is depends on
+  // the width and the font, so it is measured.
+  function fitClips() {
+    document.querySelectorAll(".clip").forEach(function (el) {
+      const head = el.querySelector(".clip-head");
+      const rest = el.querySelector(".clip-rest");
+      const btn = el.querySelector(".expander");
+      const words = (head.textContent + rest.textContent).split(" ");
+      const style = getComputedStyle(el);
+      const line = parseFloat(style.lineHeight);
+      const shown = parseInt(style.getPropertyValue("--clip-lines"), 10);
+
+      // How many lines it takes with the first n words before the cut
+      function lines(n) {
+        head.textContent = words.slice(0, n).join(" ");
+        rest.textContent = n < words.length ? " " + words.slice(n).join(" ") : "";
+        return Math.round(el.offsetHeight / line);
+      }
+
+      // Measured closed, then put back the way the visitor left it
+      el.classList.remove("is-open", "is-clipped");
+      btn.setAttribute("aria-expanded", "false");
+      if (lines(words.length) <= shown) return;
+
+      el.classList.add("is-clipped");
+      let lo = 1;
+      let hi = words.length - 1;
+      while (lo < hi) {
+        const mid = Math.ceil((lo + hi) / 2);
+        if (lines(mid) <= shown) lo = mid;
+        else hi = mid - 1;
+      }
+      lines(lo);
+      if (openPanels.has(el.id)) {
+        el.classList.add("is-open");
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  }
+
+  function initClips() {
+    let width = window.innerWidth;
+    window.addEventListener("resize", function () {
+      // A phone's toolbars sliding away change only the height
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      fitClips();
+    });
+    // Fonts move the line ends when they arrive: after the first render, and
+    // the Korean ones only once Korean is shown. (Safari sends no
+    // "loadingdone", so each load is followed from its start.)
+    if (document.fonts) {
+      const refit = function () { document.fonts.ready.then(fitClips); };
+      refit();
+      document.fonts.addEventListener("loading", refit);
+    }
+  }
+
   function entry(o) {
     const dates = o.date ? [].concat(o.date) : [];
     return (
@@ -262,7 +332,7 @@
           (o.loc ? '<span class="entry-loc">' + esc(o.loc) + "</span>" : "") +
           "</div>"
         : "") +
-      (o.desc ? '<p class="entry-desc">' + esc(o.desc) + "</p>" : "") +
+      (o.desc ? (o.clip ? clip(o.clip, o.desc) : '<p class="entry-desc">' + esc(o.desc) + "</p>") : "") +
       (o.descHtml ? '<p class="entry-desc">' + o.descHtml + "</p>" : "") +
       "</div></li>"
     );
@@ -301,7 +371,7 @@
   }
 
   function renderWorkExperience() {
-    entryList("workExperience", SITE.experience.map(function (e) {
+    entryList("workExperience", SITE.experience.map(function (e, i) {
       return {
         strong: true,
         logo: e.logo,
@@ -310,12 +380,13 @@
         date: t(e.period),
         loc: t(e.location),
         desc: t(e.desc),
+        clip: "desc-experience-" + i,
       };
     }));
   }
 
   function renderProjects() {
-    entryList("projects", SITE.projects.map(function (p) {
+    entryList("projects", SITE.projects.map(function (p, i) {
       return {
         strong: true,
         logo: p.logo,
@@ -323,6 +394,7 @@
         sub: t(p.sponsor),
         date: t(p.period),
         desc: t(p.desc),
+        clip: "desc-project-" + i,
       };
     }));
   }
@@ -454,6 +526,7 @@
     renderActivities();
     renderAthlete();
     renderFooter();
+    fitClips();
 
     // Localized aria-labels / button text
     const langBtn = document.getElementById("lang-toggle");
@@ -581,5 +654,6 @@
   initSpy();
   initExpanders();
   initViews();
+  initClips();
   initTopBtn();
 })();
