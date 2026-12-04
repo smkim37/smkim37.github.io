@@ -29,12 +29,15 @@
       .replace(/"/g, "&quot;");
   }
 
-  // Escape, then bold every occurrence of the site owner's name.
+  // Escape, then bold every occurrence of the site owner's name. The line
+  // breaks only after a comma: each name stays whole, and the "and" before
+  // the last name stays with it.
   function boldMyName(authors) {
-    return esc(authors).replace(
-      new RegExp(esc(SITE.config.myName), "g"),
-      "<strong>" + esc(SITE.config.myName) + "</strong>"
-    );
+    return esc(authors)
+      .replace(new RegExp(esc(SITE.config.myName), "g"), "<strong>" + esc(SITE.config.myName) + "</strong>")
+      .split(", ")
+      .map(function (name) { return name.replace(/ /g, "&nbsp;"); })
+      .join(", ");
   }
 
   function label(key) {
@@ -237,7 +240,8 @@
    * `date` may be an array (e.g. teaching terms): items are joined
    * with commas and wrap between items, never inside one.
    * On a phone the stylesheet stacks the same markup in one column:
-   * title, inline, sub / detail / note, then date and loc last. */
+   * title, inline, sub / detail / note, then date and loc last. A row of
+   * a role group with no organisation under its title keeps the date beside it. */
 
   // A description that fitClips() cuts when it is long. All of it starts in
   // .clip-head; the cut moves what is past it into .clip-rest.
@@ -284,6 +288,12 @@
         else hi = mid - 1;
       }
       lines(lo);
+      // The mark that ends the cut goes with the hidden words, not before "…"
+      const tail = head.textContent.match(/[.,;:]+$/);
+      if (tail) {
+        head.textContent = head.textContent.slice(0, -tail[0].length);
+        rest.textContent = tail[0] + rest.textContent;
+      }
       if (openPanels.has(el.id)) {
         el.classList.add("is-open");
         btn.setAttribute("aria-expanded", "true");

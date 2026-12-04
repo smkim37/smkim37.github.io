@@ -8,7 +8,7 @@
  *  07. Publications
  *  08. Entry lists (education, experience, awards, teaching, ...)
  *  09. Footer & back-to-top
- *  10. Responsive (tablets, then one block for phones)
+ *  10. Responsive (touch screens, tablets, then one block for phones)
  *  11. Reduced motion & print
  *
  * Design rules: one typeface, no gradients. Sections are separated
@@ -16,6 +16,13 @@
  * title. Hierarchy comes from weight and ink strength
  * (--ink > --ink-2 > --ink-3). The accent color is reserved for
  * things you can click; red (--key) marks standout distinctions only.
+ *
+ * Scale: type and spacing are in rem, so the root size sets the scale of
+ * the whole page: 92% of the reader's own text size, 90% on a phone.
+ * Icons, hairlines and corner radii keep their size in pixels. In the
+ * page column, sections, rows and the lines of a row stand one of six
+ * gaps apart (--gap-*): the closer two things belong, the smaller the
+ * gap. The footer and the menu have their own spacing.
  * ============================================================ */
 
 /* ===== 01. Design tokens ===== */
@@ -44,24 +51,36 @@
   --radius:   4px;
   --logo:     3.5rem; /* width of an organisation logo */
 
+  /* Vertical gaps, largest first */
+  --gap-section: 2.5rem;   /* above a section title */
+  --gap-group:   1.5rem;   /* between publications; between a text and the list after it */
+  --gap-head:    1rem;     /* under a section title; between paragraphs */
+  --gap-item:    0.75rem;  /* above and below a weighty row (education, experience) */
+  --gap-row:     0.5rem;   /* above and below a short row; above a line of tags or links */
+  --gap-line:    0.25rem;  /* between the lines of one item */
+
   color-scheme: light;
 }
 
-[data-theme="dark"] {
-  --bg:        #0f1012;
-  --raised:    #17191c;
-  --surface:   #23262a;
-  --footer-bg: #15171a;
-  --ink:       #ecedef;
-  --ink-2:     #b6bac0;
-  --ink-3:     #8b9098;
-  --rule:      #24272b;
-  --line:      #3d4148;
-  --accent:    #9fbaff;
-  --key:       #ff8f84;
-  --shadow:    0 10px 30px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
+/* The dark theme is for screens: paper is white, so a print is always
+   in the light colours */
+@media screen {
+  [data-theme="dark"] {
+    --bg:        #0f1012;
+    --raised:    #17191c;
+    --surface:   #23262a;
+    --footer-bg: #15171a;
+    --ink:       #ecedef;
+    --ink-2:     #b6bac0;
+    --ink-3:     #8b9098;
+    --rule:      #24272b;
+    --line:      #3d4148;
+    --accent:    #9fbaff;
+    --key:       #ff8f84;
+    --shadow:    0 10px 30px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
 
-  color-scheme: dark;
+    color-scheme: dark;
+  }
 }
 
 /* ===== 02. Reset & base ===== */
@@ -71,9 +90,12 @@
   box-sizing: border-box;
 }
 
+/* The page is set at 92% of the reader's own text size; the phone block
+   sets its own root size */
 html {
+  font-size: 92%;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 1.5rem);
+  scroll-padding-top: calc(var(--header-h) + var(--gap-group));
   -webkit-text-size-adjust: 100%;
 }
 
@@ -86,7 +108,7 @@ body {
   margin: 0;
   font-family: var(--font);
   font-size: 1.0625rem;
-  line-height: 1.6;
+  line-height: 1.5;
   color: var(--ink);
   background: var(--bg);
   overflow-wrap: break-word;
@@ -292,7 +314,7 @@ main {
 }
 
 .block {
-  margin-top: 4.5rem;
+  margin-top: var(--gap-section);
 }
 
 .block-head {
@@ -301,7 +323,7 @@ main {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.25rem 1.5rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--gap-head);
 }
 
 .block-label {
@@ -315,7 +337,7 @@ main {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: var(--ink-3);
 }
 
@@ -334,7 +356,7 @@ main {
   border-radius: 3px 0 0 3px;
   background: transparent;
   color: var(--ink);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
 }
@@ -357,6 +379,11 @@ main {
   background: var(--ink);
   color: var(--bg);
   cursor: default;
+}
+
+/* The focus ring closes over the solid box beside it */
+.view-switch button:focus-visible {
+  z-index: 2;
 }
 
 /* A finger gets more height than the box shows */
@@ -422,27 +449,24 @@ main {
 .entry-detail,
 .entry-note,
 .entry-desc {
-  margin-top: 0.3rem;
+  margin-top: var(--gap-line);
   font-size: 0.9375rem;
   line-height: 1.4;
 }
 
 /* ===== 05. Hero / About ===== */
+/* The hero starts one side padding (--pad) below the header */
 .hero {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 2.5rem;
-  padding-top: 1.75rem;
-}
-
-.hero + .block {
-  margin-top: 3.5rem;
+  padding-top: var(--pad);
 }
 
 .hero-name {
-  margin-bottom: 1.25rem;
-  font-size: clamp(2.75rem, 8vw, 4rem);
+  margin-bottom: var(--gap-item);
+  font-size: 4rem;
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -480,7 +504,7 @@ main {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1.5rem;
-  margin-top: 1.5rem;
+  margin-top: var(--gap-head);
 }
 
 .link-item {
@@ -502,22 +526,27 @@ main {
 
 .hero-portrait {
   flex: none;
-  width: 12rem;
+  width: 10.5rem;
   height: auto;
   border-radius: var(--radius);
 }
 
-/* Running text (About, Athlete) and whatever follows it */
+/* Running text (About, Athlete) is set looser than the rest of the page.
+   Whatever follows it stands a group apart */
+.prose p {
+  line-height: 1.6;
+}
+
 .prose p + p {
-  margin-top: 1rem;
+  margin-top: var(--gap-head);
 }
 
 .prose + * {
-  margin-top: 1.75rem;
+  margin-top: var(--gap-group);
 }
 
 .interests-label {
-  margin-bottom: 0.35rem;
+  margin-bottom: var(--gap-line);
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--ink-3);
@@ -554,10 +583,10 @@ main {
 /* ===== 06. News ===== */
 .news-item {
   display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr);
+  grid-template-columns: 6rem minmax(0, 1fr);
   column-gap: 1rem;
   align-items: baseline;
-  padding-block: 0.6rem;
+  padding-block: var(--gap-row);
 }
 
 .news-item + .news-item {
@@ -579,7 +608,9 @@ main {
   white-space: nowrap;
 }
 
+/* Set as tight as a list title, so a news row is as tall as a list row */
 .news-text {
+  line-height: 1.4;
   color: var(--ink-2);
 }
 
@@ -594,8 +625,8 @@ main {
 
 /* The earlier items carry on from the list above, under the same hairline */
 .news-earlier .news {
-  margin-top: 0.6rem;
-  padding-top: 0.6rem;
+  margin-top: var(--gap-row);
+  padding-top: var(--gap-row);
   border-top: 1px solid var(--rule);
 }
 
@@ -607,14 +638,15 @@ main {
   align-items: center;
   gap: 0.3rem;
   width: 100%;
-  margin: 0.6rem 0 -0.6rem;
-  padding: 0.6rem 0 0.6rem 7.5rem; /* the date column and its gap */
+  margin: var(--gap-row) 0 calc(-1 * var(--gap-row));
+  padding: var(--gap-row) 0 var(--gap-row) 7rem; /* the date column and its gap */
   border: 0;
   border-top: 1px solid var(--rule);
   background: transparent;
   color: var(--accent);
   font-size: 0.9375rem;
   font-weight: 500;
+  line-height: 1.4;
 }
 
 .news-more:hover span {
@@ -630,7 +662,7 @@ main {
 }
 
 .pub + .pub {
-  margin-top: 2.75rem;
+  margin-top: var(--gap-group);
 }
 
 /* A publication without an image uses the full width at every screen size */
@@ -689,7 +721,7 @@ main {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem 0.55rem;
-  margin-top: 0.55rem;
+  margin-top: var(--gap-row);
 }
 
 /* The tag and the button are two boxes of the same height: the tag
@@ -700,7 +732,7 @@ main {
   align-items: center;
   height: 1.625rem;
   border-radius: 3px;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
 }
 
 .tag {
@@ -730,7 +762,7 @@ main {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem 1.1rem;
-  margin-top: 0.55rem;
+  margin-top: var(--gap-row);
   font-size: 0.9375rem;
 }
 
@@ -744,18 +776,18 @@ main {
   text-underline-offset: 0.2em;
 }
 
-/* Abstract: opens in place, across the full width of the entry */
+/* Abstract: opens in place, across the full width of the entry. It is
+   running text, at the size and line height of the About text */
 .pub-abstract {
   grid-column: 1 / -1;
 }
 
 .pub-abstract p {
-  margin-top: 1.1rem;
+  margin-top: var(--gap-head);
   padding-left: 1rem;
   max-width: 48rem;
   border-left: 2px solid var(--ink);
-  font-size: 0.9375rem;
-  line-height: 1.7;
+  line-height: 1.6;
   color: var(--ink-2);
 }
 
@@ -764,8 +796,8 @@ main {
    one baseline, the description across the full width below */
 .entry {
   display: flex;
-  gap: 1.1rem;
-  padding-block: 0.7rem;
+  gap: 1rem;
+  padding-block: var(--gap-row);
 }
 
 .entry-body {
@@ -833,7 +865,7 @@ main {
 
 /* Education, experience, projects, patents: fewer, weightier rows */
 .entry--strong {
-  padding-block: 1rem;
+  padding-block: var(--gap-item);
 }
 
 .entry--strong .entry-title {
@@ -867,9 +899,10 @@ main {
   font-variant-numeric: tabular-nums;
 }
 
-/* Sits level with the line under the title */
+/* Sits level with the line under the title: that line's gap, and a
+   little more because its type is larger */
 .entry-loc {
-  margin-top: 0.45rem;
+  margin-top: calc(var(--gap-line) + 0.0625rem);
 }
 
 /* Each date (or term) stays whole; a list of terms wraps between items */
@@ -953,10 +986,12 @@ main {
 
 /* The marks are drawn for a light background, so dark mode backs them
    with a white plate */
-[data-theme="dark"] .entry-logo {
-  padding: 0.3rem;
-  background: var(--plate);
-  border-radius: 6px;
+@media screen {
+  [data-theme="dark"] .entry-logo {
+    padding: 0.3rem;
+    background: var(--plate);
+    border-radius: 6px;
+  }
 }
 
 /* Teaching and academic services: the role in a left column, its
@@ -965,36 +1000,39 @@ main {
 .role-group {
   display: grid;
   grid-template-columns: 10rem minmax(0, 1fr);
+  align-items: baseline; /* the role stands on the first row's line */
   column-gap: 1.5rem;
 }
 
 .role-group + .role-group {
-  margin-top: 0.7rem;
-  padding-top: 0.7rem;
+  margin-top: var(--gap-row);
+  padding-top: var(--gap-row);
   border-top: 1px solid var(--rule);
 }
 
 .role-name {
-  font-size: 1rem;
+  font-size: 1.0625rem; /* a row title's size */
   font-weight: 600;
   line-height: 1.4;
 }
 
 /* ===== 09. Footer & back-to-top ===== */
+/* The band stands further from the last section than two sections do
+   from each other, which ends the page */
 .site-footer {
-  margin-top: 6.5rem;
+  margin-top: 3.5rem;
   background: var(--footer-bg);
 }
 
 .footer-inner {
   max-width: var(--page-w);
   margin-inline: auto;
-  padding: 3.75rem var(--pad) 4.25rem;
+  padding: 2rem var(--pad) 2.25rem;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1.5rem 2.5rem;
+  gap: 1rem 2.5rem;
   font-size: 0.875rem;
   color: var(--ink-3);
 }
@@ -1039,21 +1077,106 @@ main {
 }
 
 /* ===== 10. Responsive ===== */
-@media (max-width: 48rem) {
+/* Touch screens, phone or tablet: things to tap answer a finger some way
+   beyond their edges, about 40px in all. Abstract and the links under it
+   are two rows close together: each reaches half the gap towards the
+   other and the rest of the way on its far side */
+@media (pointer: coarse) {
+  .brand,
+  .hdr-btn,
+  .link-item,
+  .news-more,
+  .pub-toggle,
+  .pub-link {
+    position: relative;
+  }
+
+  .brand::after,
+  .hdr-btn::after,
+  .link-item::after,
+  .news-more::after,
+  .pub-toggle::after,
+  .pub-link::after {
+    content: "";
+    position: absolute;
+  }
+
+  .brand::after {
+    inset: -0.625rem -0.25rem;
+  }
+
+  .hdr-btn::after {
+    inset: -0.375rem -0.1875rem; /* sideways, half the gap to the next button */
+  }
+
+  /* Where these links wrap into two rows, a link's reach lies behind the
+     links themselves, so a tap on a link never opens the one under it */
+  .hero-links,
+  .footer-links {
+    isolation: isolate;
+  }
+
+  .link-item::after {
+    inset: -0.7rem -0.25rem;
+    z-index: -1;
+  }
+
+  /* No icons here, so a short word gets more width */
+  .footer-links .link-item::after {
+    inset-inline: -0.7rem;
+  }
+
+  .news-more::after {
+    inset: -0.3rem 0;
+  }
+
+  .pub-toggle::after {
+    inset: -1rem -0.25rem calc(var(--gap-row) / -2);
+  }
+
+  .pub-link::after {
+    inset: calc(var(--gap-row) / -2) -0.45rem -1.2rem;
+  }
+
+  .view-switch button::after,
+  .clip-more::after {
+    inset: -0.75rem 0;
+  }
+
+  .site-nav a {
+    padding-block: 0.55rem;
+    font-size: 1rem;
+  }
+}
+
+/* Up to this width the back-to-top button stands over the right side of
+   the page column. The footer keeps its links above the button */
+@media (max-width: 60rem) {
+  .footer-inner {
+    padding-bottom: 3.5rem;
+  }
+}
+
+/* A narrower figure leaves each publication title one line */
+@media (max-width: 50rem) {
   .pub {
     grid-template-columns: 11rem minmax(0, 1fr);
     column-gap: 1.5rem;
   }
+}
 
+@media (max-width: 48rem) {
   /* A narrower role column leaves the course and venue names room */
   .role-group {
     grid-template-columns: 7.5rem minmax(0, 1fr);
   }
 }
 
-/* Phones. The whole page is set a tenth smaller, so one screen holds
-   more: every size in rem follows. The rules below reshape what should
-   not simply shrink. Tablets and wider screens are untouched */
+/* Phones. The root size is a step smaller again, and the sections sit
+   closer, each title on a rule that marks where it starts. The rules
+   below reshape what should not simply shrink. Everything that is for
+   phones alone is in this block, apart from the header buttons of the
+   narrowest phones in the block after it */
 @media (max-width: 40rem) {
   html {
     font-size: 90%;
@@ -1062,21 +1185,15 @@ main {
   :root {
     --pad: 1.125rem;
     --logo: 2.75rem;
-  }
-
-  body {
-    line-height: 1.55;
+    --gap-section: 2rem;
+    --gap-head: 0.75rem;
+    --gap-row: 0.375rem;
   }
 
   /* Things to tap keep their size */
   .hdr-btn {
     min-width: 2.5rem;
     height: 2.5rem;
-  }
-
-  .site-nav a {
-    padding-block: 0.55rem;
-    font-size: 1rem;
   }
 
   .back-to-top {
@@ -1086,41 +1203,27 @@ main {
     height: 3rem;
   }
 
-  /* The smallest text stops here */
-  .block-note,
-  .tag,
-  .pub-toggle {
-    font-size: 0.875rem;
-  }
-
-  .block {
-    margin-top: 2.75rem;
-  }
-
   /* In one long column the sections run together, so each title sits on
      a dark rule, as the section titles of the CV do */
   .block-head {
-    margin-bottom: 1rem;
-    padding-bottom: 0.45rem;
+    padding-bottom: var(--gap-row);
     border-bottom: 1px solid var(--ink);
   }
 
   .block-label {
-    font-size: 1.25rem;
+    font-size: 1.1875rem;
   }
 
   /* Selected / All stays on the title's line. To fit beside the longest
-     title on a 360px screen, the gap and the boxes are tighter and their
-     type follows the screen width, down to less than the smallest text
-     elsewhere. On a narrower screen still, it drops under the title */
+     title on a 360px screen, the gap and the boxes are tighter. On a
+     narrower screen still, it drops under the title */
   .block-head:has(.view-switch) {
     column-gap: 0.5rem;
   }
 
   .view-switch button {
     height: 1.5rem;
-    padding: 0 0.4em;
-    font-size: clamp(0.72rem, 3.05vw, 0.875rem);
+    padding: 0 0.35em;
   }
 
   /* Portrait on the left, name and affiliation beside it, links across
@@ -1132,7 +1235,6 @@ main {
     grid-template-rows: 1fr repeat(4, auto) 1fr auto;
     align-items: center;
     gap: 0 1rem;
-    padding-top: 1.25rem;
   }
 
   .hero-text {
@@ -1150,7 +1252,7 @@ main {
 
   .hero-name {
     grid-row: 2;
-    margin-bottom: 0.45rem;
+    margin-bottom: var(--gap-row);
     font-size: 2rem;
   }
 
@@ -1179,7 +1281,7 @@ main {
 
   .hero-contact {
     grid-row: 5;
-    margin-top: 0.3rem;
+    margin-top: var(--gap-line);
     font-size: 0.875rem;
     line-height: 1.45;
   }
@@ -1204,7 +1306,6 @@ main {
     width: 100%;
     max-width: 28rem;
     gap: 0.4rem 0.5rem;
-    margin-top: 1.1rem;
   }
 
   .hero-links svg {
@@ -1218,16 +1319,16 @@ main {
     text-underline-offset: 0.25em;
   }
 
-  .hero + .block {
-    margin-top: 1.5rem;
+  /* Running text (About, Athlete, an abstract) is set at the size of the
+     lines under a list title */
+  .prose p,
+  .pub-abstract p {
+    font-size: 0.9375rem;
   }
 
-  /* Running text is set at the size of the lines under a list title and
-     fills the narrow column edge to edge. Long words may break at a
-     hyphen, which keeps the gaps between words even */
+  /* About and Athlete fill the narrow column edge to edge. English words
+     may break at a hyphen, which keeps the gaps between them even */
   .prose p {
-    font-size: 0.9375rem;
-    line-height: 1.6;
     text-align: justify;
     -webkit-hyphens: auto;
     hyphens: auto;
@@ -1240,6 +1341,7 @@ main {
   .interest-list {
     flex-direction: column;
     margin-left: 0;
+    line-height: 1.4;
   }
 
   .interest-list li {
@@ -1269,19 +1371,20 @@ main {
     text-wrap: pretty;
   }
 
-  /* The figure runs the full width above its text */
+  /* The figure runs the full width above its text. Each publication is a
+     picture and a block of text, so two of them stand as far apart as
+     two sections */
   .pub {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 0.8rem;
   }
 
   .pub + .pub {
-    margin-top: 2.25rem;
+    margin-top: var(--gap-section);
   }
 
   .pub-figure {
     max-width: 28rem; /* full width on a phone, no larger on a small tablet */
-    margin-top: 0;
+    margin-block: 0 var(--gap-item);
   }
 
   /* Under the venue, each on a line of its own: the tag and Abstract, any
@@ -1289,15 +1392,11 @@ main {
      below its letters and a box does not, so the gaps differ in order
      that the space seen between the lines is the same */
   .pub-tags {
-    row-gap: 0.5rem;
+    row-gap: var(--gap-row);
   }
 
   .pub-tags .distinction {
     flex-basis: 100%;
-  }
-
-  .pub-actions {
-    margin-top: 0.5rem;
   }
 
   .pub-tags:has(.distinction) + .pub-actions {
@@ -1321,7 +1420,7 @@ main {
     align-items: baseline;
     gap: 0 0.6rem;
     max-width: none;
-    margin-top: 0.3rem;
+    margin-top: var(--gap-line);
     text-align: left;
   }
 
@@ -1358,23 +1457,38 @@ main {
   }
 
   .role-group + .role-group {
-    margin-top: 1.5rem;
+    margin-top: var(--gap-group);
     padding-top: 0;
     border-top: 0;
   }
 
   .role-name {
-    margin-bottom: 0.7rem;
-    padding-bottom: 0.45rem;
+    margin-bottom: var(--gap-row);
+    padding-bottom: var(--gap-row);
     border-bottom: 1px solid var(--rule);
   }
 
+  /* A row that is a name and its year, with no organisation under it (a venue
+     reviewed for, a team title), keeps the year at the right of the
+     name's first line, as on a wide screen */
+  .role-group .entry-body:not(:has(.entry-sub)) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1rem;
+  }
+
+  .role-group .entry-body:not(:has(.entry-sub)) .entry-side {
+    order: 0;
+    justify-content: flex-end;
+    max-width: 7.5rem;
+    text-align: right;
+  }
+
   .site-footer {
-    margin-top: 4rem;
+    margin-top: 2.75rem;
   }
 
   .footer-inner {
-    padding-block: 2.5rem 5rem; /* room for the back-to-top button */
+    padding-bottom: 5rem; /* room for the back-to-top button */
   }
 }
 

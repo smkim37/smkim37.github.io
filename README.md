@@ -112,10 +112,19 @@ The design rules are listed at the top of `css/style.css`.
   stylesheet or `main.js` changes (add a letter for a second change on the
   same day), so returning visitors never get a new page with old cached
   files. Content edits in `js/data.js` do not need it.
+- **Scale.** Type and spacing are in rem, so `html { font-size: 92% }` sets
+  the scale of the whole page (90% in the phone block). Vertical spacing in
+  the page column comes from the six `--gap-*` values at the top of
+  `css/style.css`: change one to tighten or loosen every place it is used.
+  Three of them (`--gap-section`, `--gap-head`, `--gap-row`) have a smaller
+  value for phones in the phone block.
+- **Touch.** Larger tap areas for fingers, on phones and tablets alike, are
+  in the `@media (pointer: coarse)` block.
 - **Phones.** Everything that differs on a phone is in the single
   `@media (max-width: 40rem)` block of `css/style.css`: smaller type, the
   portrait beside the name, text links without icons, a rule under each
-  section title, and one-column lists with the date last. The rules above that block are the tablet and desktop
+  section title, and one-column lists with the date last (a reviewed venue or
+  a team title keeps its year at the right). The rules above that block are the tablet and desktop
   layout, so a phone change made inside it leaves them as they are.
 
 ## Preview locally
