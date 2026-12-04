@@ -1218,9 +1218,10 @@ section.block + section.block::before {
   }
 }
 
+/* On a touch screen the rows are a little taller, enough for a finger */
 @media (min-width: 78rem) and (pointer: coarse) {
   .site-nav a {
-    padding-block: 0.65rem;
+    padding-block: 0.3rem;
   }
 }
 
