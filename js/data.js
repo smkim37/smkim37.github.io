@@ -38,6 +38,8 @@ const SITE = {
       abstract:    { en: "Abstract",                   ko: "초록" },
       newsMore:    { en: "Show more",                  ko: "더보기" },
       newsLess:    { en: "Show less",                  ko: "접기" },
+      viewSelected: { en: "Selected",                  ko: "주요" },
+      viewAll:     { en: "All",                        ko: "전체" },
       eqContrib:   { en: "* equal contribution",       ko: "* 공동 1저자" },
       corresp:     { en: "† corresponding author",     ko: "† 교신저자" },
       inventors:   { en: "Inventors",                  ko: "발명자" },
@@ -282,19 +284,23 @@ const SITE = {
     },
   ],
 
-  /* An optional `note` is shown in red, here and in `awards`. */
+  /* An optional `note` is shown in red, here and in `awards`. Both lists open
+   * on the items marked `selected: true`; the All button shows the rest. */
   fellowships: [
     {
+      selected: true,
       name: { en: "NRF Graduate Research Encouragement Grant", ko: "석사과정생 연구장려금" },
       org: { en: "National Research Foundation of Korea (NRF)", ko: "한국연구재단 (NRF)" },
       year: { en: "Sep 2025 – Aug 2026", ko: "2025.09 – 2026.08" },
     },
     {
+      selected: true,
       name: { en: "Yulchon AI Research Fellowship", ko: "율촌 AI 연구 펠로우십" },
       org: { en: "Yulchon Foundation", ko: "율촌재단" },
       year: { en: "Aug 2025", ko: "2025.08" },
     },
     {
+      selected: true,
       name: { en: "Presidential Science Scholarship, Engineering", ko: "대통령과학장학금 (공학)" },
       org: { en: "Korea Student Aid Foundation", ko: "한국장학재단" },
       year: { en: "Mar 2023 – Feb 2025", ko: "2023.03 – 2025.02" },
@@ -344,6 +350,7 @@ const SITE = {
       year: { en: "Nov 2023", ko: "2023.11" },
     },
     {
+      selected: true,
       name: { en: "Grand Award, Capstone Design and AI Hackathon Competition", ko: "대상, 캡스톤디자인 & AI 해커톤" },
       org: { en: "The Korean Association of Computer Education", ko: "한국컴퓨터교육학회" },
       year: { en: "Oct 2023", ko: "2023.10" },
@@ -359,11 +366,13 @@ const SITE = {
       year: { en: "Aug 2023", ko: "2023.08" },
     },
     {
+      selected: true,
       name: { en: "Top Award, Co-Deep Learning Project Competition", ko: "최우수상, Co-Deep Learning 프로젝트 경진대회" },
       org: { en: "Sungkyunkwan University", ko: "성균관대학교" },
       year: { en: "Jan 2023", ko: "2023.01" },
     },
     {
+      selected: true,
       name: { en: "President’s List Award, University-wide Undergraduate Honor", ko: "President’s List, 교내 우수 학부생" },
       org: { en: "Sungkyunkwan University", ko: "성균관대학교" },
       year: { en: "Dec 2022", ko: "2022.12" },

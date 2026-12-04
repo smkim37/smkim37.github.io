@@ -81,6 +81,9 @@ since the frame adds its own, and save it about 900px wide as WebP in
   wide, on a transparent or white background.
 - `fellowships`, `awards`, `athlete.titles`: an optional `note: { en, ko }`
   is shown in red. Red marks standout distinctions only.
+- `fellowships`, `awards`: `selected: true` marks the items shown at first.
+  The Selected / All switch beside the section title shows the rest, and
+  the number in "All (7)" is counted from the list.
 - `athlete` is the last section and exists only on the website, not in the CV.
 - `footer.sub`: the "Last updated" date. Change it along with the content.
 - Section order is set in `index.html`. Keep the `<section>` blocks and the

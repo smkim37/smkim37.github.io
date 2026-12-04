@@ -1,6 +1,6 @@
 /* Renders the content in js/data.js and wires up the theme and language
  * toggles, the contents menu, the panels that open in place (abstracts,
- * earlier news), and the back-to-top button.
+ * earlier news), the Selected / All switches, and the back-to-top button.
  * Content changes go in js/data.js, not here. */
 
 (function () {
@@ -12,6 +12,9 @@
 
   // Ids of the panels that are open (kept across language switches).
   const openPanels = new Set();
+
+  // Lists switched from Selected to All (kept across language switches).
+  const allShown = new Set();
 
   // Translate: {en, ko} objects are language-switched, plain values pass through.
   function t(v) {
@@ -236,7 +239,7 @@
   function entry(o) {
     const dates = o.date ? [].concat(o.date) : [];
     return (
-      '<li class="entry' + (o.strong ? " entry--strong" : "") + '">' +
+      '<li class="entry' + (o.strong ? " entry--strong" : "") + (o.selected ? " is-selected" : "") + '">' +
       // The organisation is named in the text beside it, so the logo is decorative
       (o.logo ? '<span class="entry-logo"><img src="' + esc(o.logo) + '" alt="" loading="lazy" decoding="async" /></span>' : "") +
       '<div class="entry-body">' +
@@ -265,8 +268,11 @@
     );
   }
 
-  function entryList(key, items) {
-    container(key).innerHTML = '<ul class="entries">' + items.map(entry).join("") + "</ul>";
+  // `view` ("selected" or "all") is set only on a list with a Selected / All switch
+  function entryList(key, items, view) {
+    container(key).innerHTML =
+      '<ul class="entries"' + (view ? ' data-view="' + view + '"' : "") + ">" +
+      items.map(entry).join("") + "</ul>";
   }
 
   function renderEducation() {
@@ -323,12 +329,46 @@
 
   // Fellowships and awards share one row shape
   function honor(h) {
-    return { title: t(h.name), sub: t(h.org), date: t(h.year), note: t(h.note) };
+    return { title: t(h.name), sub: t(h.org), date: t(h.year), note: t(h.note), selected: h.selected };
+  }
+
+  /* Both lists open on the items marked `selected: true`. The switch beside
+     the section title shows all of them; every item is in the page either
+     way, and the stylesheet leaves out the rows that are not in view. */
+  function honorList(key, items) {
+    const view = allShown.has(key) ? "all" : "selected";
+    container(key + "View").innerHTML = ["selected", "all"]
+      .map(function (v) {
+        return (
+          '<button type="button" data-list="' + key + '" data-view="' + v +
+          '" aria-pressed="' + (v === view) + '">' +
+          esc(v === "all" ? label("viewAll") + " (" + items.length + ")" : label("viewSelected")) +
+          "</button>"
+        );
+      })
+      .join("");
+    entryList(key, items.map(honor), view);
   }
 
   function renderHonors() {
-    entryList("fellowships", SITE.fellowships.map(honor));
-    entryList("awards", SITE.awards.map(honor));
+    honorList("fellowships", SITE.fellowships);
+    honorList("awards", SITE.awards);
+  }
+
+  function initViews() {
+    document.querySelector("main").addEventListener("click", function (e) {
+      const btn = e.target.closest(".view-switch button");
+      if (!btn) return;
+      const key = btn.dataset.list;
+      const view = btn.dataset.view;
+      if (view === "all") allShown.add(key);
+      else allShown.delete(key);
+      // Changed in place, not rendered again, so the button keeps the keyboard focus
+      btn.parentNode.querySelectorAll("button").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      container(key).querySelector(".entries").dataset.view = view;
+    });
   }
 
   function renderTalks() {
@@ -540,5 +580,6 @@
   initMenu();
   initSpy();
   initExpanders();
+  initViews();
   initTopBtn();
 })();

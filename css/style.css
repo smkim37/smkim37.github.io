@@ -319,6 +319,53 @@ main {
   color: var(--ink-3);
 }
 
+/* Selected / All beside a section title: two joined boxes the height of
+   a venue tag. The view in use is solid, the other outlined */
+.view-switch {
+  display: flex;
+  align-self: center; /* centred on the title, so the heading keeps its height */
+}
+
+.view-switch button {
+  position: relative;
+  height: 1.625rem;
+  padding: 0 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 3px 0 0 3px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* The two share the line between them */
+.view-switch button + button {
+  margin-left: -1px;
+  border-radius: 0 3px 3px 0;
+}
+
+.view-switch button:hover,
+.view-switch button:focus-visible {
+  z-index: 1;
+  border-color: var(--ink);
+}
+
+.view-switch button[aria-pressed="true"] {
+  z-index: 1;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+  cursor: default;
+}
+
+/* A finger gets more height than the box shows */
+.view-switch button::after {
+  content: "";
+  position: absolute;
+  inset: -0.5rem 0;
+}
+
 /* Standout distinctions (award, selection rate) — the only red on the page */
 .distinction {
   font-size: 0.875rem;
@@ -742,6 +789,36 @@ main {
   padding-bottom: 0;
 }
 
+/* A list with a Selected / All switch opens on its selected rows. The
+   others are in the page all along, left out until All is chosen, and
+   always printed. The first and last rows shown give up their outer
+   padding and rule, as the ends of every list do */
+@media screen {
+  .entries[data-view="selected"] .entry:not(.is-selected) {
+    display: none;
+  }
+
+  .entries[data-view="selected"] .entry:nth-child(1 of .is-selected) {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .entries[data-view="selected"] .entry:nth-last-child(1 of .is-selected) {
+    padding-bottom: 0;
+  }
+
+  /* The rows that All adds fade in, which shows what is new */
+  .entries[data-view="all"] .entry:not(.is-selected) {
+    animation: row-in 0.3s ease;
+  }
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+  }
+}
+
 .entry-title {
   font-weight: 500;
   line-height: 1.4;
@@ -960,7 +1037,8 @@ main {
   /* The smallest text stops here */
   .block-note,
   .tag,
-  .pub-toggle {
+  .pub-toggle,
+  .view-switch button {
     font-size: 0.875rem;
   }
 
@@ -978,6 +1056,12 @@ main {
 
   .block-label {
     font-size: 1.25rem;
+  }
+
+  /* Selected / All takes its own line under the title, above the rule */
+  .view-switch {
+    flex-basis: 100%;
+    margin-block: 0.3rem 0.15rem;
   }
 
   /* Portrait on the left, name and affiliation beside it, links across
@@ -1237,6 +1321,7 @@ main {
   *::before,
   *::after {
     transition: none !important;
+    animation: none !important;
   }
 }
 
@@ -1244,6 +1329,7 @@ main {
   .site-header,
   .skip-link,
   .expander,
+  .view-switch,
   .back-to-top {
     display: none;
   }
