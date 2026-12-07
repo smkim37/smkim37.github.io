@@ -435,49 +435,32 @@
     roleGroups("services", SITE.service, namedRow);
   }
 
-  function renderTalks() {
-    entryList("talks", SITE.talks.map(function (tk) {
-      // Title and host on one line, as in the CV; a phone sets the host below
-      return { title: t(tk.title), inline: t(tk.venue), date: t(tk.date) };
-    }));
-  }
-
-  function renderTeaching() {
-    roleGroups("teaching", SITE.teaching, function (c) {
-      return {
-        title: t(c.course),
-        sub: t(c.school),
-        date: c.terms.map(t),
-      };
-    });
-  }
-
   // Fellowships and awards share one row shape
   function honor(h) {
     return { title: t(h.name), sub: t(h.org), date: t(h.year), note: t(h.note), selected: h.selected };
   }
 
-  /* Both lists open on the items marked `selected: true`. The switch beside
-     the section title shows all of them; every item is in the page either
-     way, and the stylesheet leaves out the rows that are not in view. */
-  function honorList(key, items) {
+  /* A list with a Selected / All switch opens on the rows marked `selected`.
+     The switch beside the section title shows all of them; every row is in
+     the page either way, and the stylesheet leaves out those not in view. */
+  function switchedList(key, rows) {
     const view = allShown.has(key) ? "all" : "selected";
     container(key + "View").innerHTML = ["selected", "all"]
       .map(function (v) {
         return (
           '<button type="button" data-list="' + key + '" data-view="' + v +
           '" aria-pressed="' + (v === view) + '">' +
-          esc(v === "all" ? label("viewAll") + " (" + items.length + ")" : label("viewSelected")) +
+          esc(v === "all" ? label("viewAll") + " (" + rows.length + ")" : label("viewSelected")) +
           "</button>"
         );
       })
       .join("");
-    entryList(key, items.map(honor), view);
+    entryList(key, rows, view);
   }
 
   function renderHonors() {
-    honorList("fellowships", SITE.fellowships);
-    honorList("awards", SITE.awards);
+    switchedList("fellowships", SITE.fellowships.map(honor));
+    switchedList("awards", SITE.awards.map(honor));
   }
 
   function initViews() {
@@ -496,9 +479,26 @@
     });
   }
 
+  function renderTalks() {
+    entryList("talks", SITE.talks.map(function (tk) {
+      // Title and host on one line, as in the CV; a phone sets the host below
+      return { title: t(tk.title), inline: t(tk.venue), date: t(tk.date) };
+    }));
+  }
+
+  function renderTeaching() {
+    roleGroups("teaching", SITE.teaching, function (c) {
+      return {
+        title: t(c.course),
+        sub: t(c.school),
+        date: c.terms.map(t),
+      };
+    });
+  }
+
   function renderActivities() {
-    entryList("activities", SITE.activities.map(function (a) {
-      return { title: t(a.role), sub: t(a.org), date: t(a.period) };
+    switchedList("activities", SITE.activities.map(function (a) {
+      return { title: t(a.role), sub: t(a.org), date: t(a.period), selected: a.selected };
     }));
   }
 
@@ -533,9 +533,9 @@
     renderProjects();
     renderPatents();
     renderServices();
+    renderHonors();
     renderTalks();
     renderTeaching();
-    renderHonors();
     renderActivities();
     renderAthlete();
     renderFooter();

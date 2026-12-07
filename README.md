@@ -78,16 +78,17 @@ since the frame adds its own, and save it about 900px wide as WebP in
   button for the rest. The line counts are `--clip-lines` in `css/style.css`.
 - `service`: one block per role. Years ascend, and the venue whose year was
   added most recently goes on top.
+- `fellowships`, `awards`, `athlete.titles`: an optional `note: { en, ko }`
+  is shown in red. Red marks standout distinctions only.
+- `fellowships`, `awards`, `activities`: `selected: true` marks the items
+  shown at first. The Selected / All switch beside the section title shows
+  the rest, and the number in "All (7)" is counted from the list.
 - `talks`: the title in curly quotes, then `venue`, the host. They share one
   line; a phone sets the host under the title.
 - `teaching`: one block per role. A course appears once; add a new semester
   to its `terms` (oldest first) and order courses by their most recent term.
-- `fellowships`, `awards`, `athlete.titles`: an optional `note: { en, ko }`
-  is shown in red. Red marks standout distinctions only.
-- `fellowships`, `awards`: `selected: true` marks the items shown at first.
-  The Selected / All switch beside the section title shows the rest, and
-  the number in "All (7)" is counted from the list.
-- `athlete` is the last section and exists only on the website, not in the CV.
+- `athlete` is the last section and exists only on the website, not in the
+  CV. So do the two baseball clubs in `activities`.
 - `footer.sub`: the "Last updated" date. Change it along with the content.
 - Section order is set in `index.html`. Keep the `<section>` blocks and the
   contents menu list in the same order.

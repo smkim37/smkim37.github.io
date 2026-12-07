@@ -8,7 +8,7 @@ const SITE = {
   config: {
     myName: "Sumin Kim", // bolded automatically in author lists
     // Every CV link on the page uses this address. Change ?v= when the PDF is replaced.
-    cv: "assets/suminkim_cv.pdf?v=20261205b",
+    cv: "assets/suminkim_cv.pdf?v=20261207",
     // News shows this many of the newest items; the Show more button opens the rest.
     newsShown: 4,
   },
@@ -23,10 +23,10 @@ const SITE = {
       projects:       { en: "Projects",          ko: "연구 과제" },
       patents:        { en: "Patents",           ko: "특허" },
       services:       { en: "Academic Services", ko: "학술 활동" },
-      talks:          { en: "Invited Talks",     ko: "초청 발표" },
-      teaching:       { en: "Teaching",          ko: "강의" },
       fellowships:    { en: "Fellowships & Scholarships", ko: "펠로우십 및 장학금" },
       awards:         { en: "Honors & Awards",   ko: "수상 내역" },
+      talks:          { en: "Invited Talks",     ko: "초청 발표" },
+      teaching:       { en: "Teaching",          ko: "강의" },
       activities:     { en: "Activities",        ko: "대외 활동" },
       athlete:        { en: "Athlete",           ko: "운동선수" },
     },
@@ -297,85 +297,9 @@ const SITE = {
     },
   ],
 
-  talks: [
-    {
-      title: { en: "“Agentic AI in University Life”", ko: "“대학 생활에서의 Agentic AI”" },
-      venue: { en: "Seoul National University", ko: "서울대학교" },
-      date: { en: "Nov 2026", ko: "2026.11" },
-    },
-    {
-      title: { en: "“Practical Workshop on AI Agent-Based SDD (40 Hours)”", ko: "“AI 에이전트 기반 SDD 실습 워크숍 (40시간)”" },
-      venue: { en: "Hanwha Systems", ko: "한화시스템" },
-      date: { en: "Aug 2026", ko: "2026.08" },
-    },
-    {
-      title: { en: "“Where Do Good Research Ideas Come From?”", ko: "“좋은 연구 아이디어는 어디에서 오는가?”" },
-      venue: { en: "Sungkyunkwan University", ko: "성균관대학교" },
-      date: { en: "May 2026", ko: "2026.05" },
-    },
-    {
-      title: { en: "“Why Do We Pursue Graduate Studies?”", ko: "“우리는 왜 대학원에 가는가?”" },
-      venue: { en: "Yonsei University", ko: "연세대학교" },
-      date: { en: "Mar 2026", ko: "2026.03" },
-    },
-    {
-      title: { en: "“Multimodal Video Summarization Research”", ko: "“멀티모달 비디오 요약 연구”" },
-      venue: { en: "Korea University", ko: "고려대학교" },
-      date: { en: "Sep 2025", ko: "2025.09" },
-    },
-    {
-      title: { en: "“Reflections on Video Research”", ko: "“비디오 연구를 돌아보며”" },
-      venue: { en: "Sungkyunkwan University", ko: "성균관대학교" },
-      date: { en: "May 2025", ko: "2025.05" },
-    },
-  ],
-
-  /* One block per role, newest role first. A course appears once, with
-   * its `terms` oldest first; courses go by their most recent term. */
-  teaching: [
-    {
-      role: { en: "Teaching Assistant", ko: "조교" },
-      items: [
-        {
-          course: { en: "Core Computing: Thinking with Computers", ko: "컴퓨팅 핵심: 컴퓨터로 생각하기" },
-          school: { en: "Seoul National University", ko: "서울대학교" },
-          terms: [
-            { en: "Fall 2025", ko: "2025년 2학기" },
-            { en: "Spring 2026", ko: "2026년 1학기" },
-            { en: "Fall 2026", ko: "2026년 2학기" },
-          ],
-        },
-        {
-          course: { en: "Machine Learning for Visual Understanding", ko: "시각적 이해를 위한 기계학습" },
-          school: { en: "Seoul National University", ko: "서울대학교" },
-          terms: [{ en: "Spring 2026", ko: "2026년 1학기" }],
-        },
-        {
-          course: { en: "Programming for Data Analysis", ko: "데이터 분석을 위한 프로그래밍" },
-          school: { en: "Seoul National University", ko: "서울대학교" },
-          terms: [{ en: "Winter 2026", ko: "2026년 겨울학기" }],
-        },
-        {
-          course: { en: "Basic Computing: First Adventures in Computing", ko: "컴퓨팅 기초: 처음 만나는 컴퓨팅" },
-          school: { en: "Seoul National University", ko: "서울대학교" },
-          terms: [{ en: "Summer 2025", ko: "2025년 여름학기" }],
-        },
-        {
-          course: { en: "Computational Thinking and Software Coding", ko: "컴퓨팅사고와 SW코딩" },
-          school: { en: "Sungkyunkwan University", ko: "성균관대학교" },
-          terms: [{ en: "Spring 2024", ko: "2024년 1학기" }],
-        },
-        {
-          course: { en: "Artificial Intelligence Basics & Uses", ko: "AI 기초와 활용" },
-          school: { en: "Sungkyunkwan University", ko: "성균관대학교" },
-          terms: [{ en: "Fall 2022", ko: "2022년 2학기" }],
-        },
-      ],
-    },
-  ],
-
-  /* An optional `note` is shown in red, here and in `awards`. Both lists open
-   * on the items marked `selected: true`; the All button shows the rest. */
+  /* An optional `note` is shown in red, here and in `awards`. These two lists
+   * and `activities` open on the items marked `selected: true`; the All
+   * button shows the rest. */
   fellowships: [
     {
       selected: true,
@@ -480,13 +404,103 @@ const SITE = {
     },
   ],
 
+  talks: [
+    {
+      title: { en: "“Agentic AI in University Life”", ko: "“대학 생활에서의 Agentic AI”" },
+      venue: { en: "Seoul National University", ko: "서울대학교" },
+      date: { en: "Nov 2026", ko: "2026.11" },
+    },
+    {
+      title: { en: "“Practical Workshop on AI Agent-Based SDD (40 Hours)”", ko: "“AI 에이전트 기반 SDD 실습 워크숍 (40시간)”" },
+      venue: { en: "Hanwha Systems", ko: "한화시스템" },
+      date: { en: "Aug 2026", ko: "2026.08" },
+    },
+    {
+      title: { en: "“Where Do Good Research Ideas Come From?”", ko: "“좋은 연구 아이디어는 어디에서 오는가?”" },
+      venue: { en: "Sungkyunkwan University", ko: "성균관대학교" },
+      date: { en: "May 2026", ko: "2026.05" },
+    },
+    {
+      title: { en: "“Why Do We Pursue Graduate Studies?”", ko: "“우리는 왜 대학원에 가는가?”" },
+      venue: { en: "Yonsei University", ko: "연세대학교" },
+      date: { en: "Mar 2026", ko: "2026.03" },
+    },
+    {
+      title: { en: "“Multimodal Video Summarization Research”", ko: "“멀티모달 비디오 요약 연구”" },
+      venue: { en: "Korea University", ko: "고려대학교" },
+      date: { en: "Sep 2025", ko: "2025.09" },
+    },
+    {
+      title: { en: "“Reflections on Video Research”", ko: "“비디오 연구를 돌아보며”" },
+      venue: { en: "Sungkyunkwan University", ko: "성균관대학교" },
+      date: { en: "May 2025", ko: "2025.05" },
+    },
+  ],
+
+  /* One block per role, newest role first. A course appears once, with
+   * its `terms` oldest first; courses go by their most recent term. */
+  teaching: [
+    {
+      role: { en: "Teaching Assistant", ko: "조교" },
+      items: [
+        {
+          course: { en: "Core Computing: Thinking with Computers", ko: "컴퓨팅 핵심: 컴퓨터로 생각하기" },
+          school: { en: "Seoul National University", ko: "서울대학교" },
+          terms: [
+            { en: "Fall 2025", ko: "2025년 2학기" },
+            { en: "Spring 2026", ko: "2026년 1학기" },
+            { en: "Fall 2026", ko: "2026년 2학기" },
+          ],
+        },
+        {
+          course: { en: "Machine Learning for Visual Understanding", ko: "시각적 이해를 위한 기계학습" },
+          school: { en: "Seoul National University", ko: "서울대학교" },
+          terms: [{ en: "Spring 2026", ko: "2026년 1학기" }],
+        },
+        {
+          course: { en: "Programming for Data Analysis", ko: "데이터 분석을 위한 프로그래밍" },
+          school: { en: "Seoul National University", ko: "서울대학교" },
+          terms: [{ en: "Winter 2026", ko: "2026년 겨울학기" }],
+        },
+        {
+          course: { en: "Basic Computing: First Adventures in Computing", ko: "컴퓨팅 기초: 처음 만나는 컴퓨팅" },
+          school: { en: "Seoul National University", ko: "서울대학교" },
+          terms: [{ en: "Summer 2025", ko: "2025년 여름학기" }],
+        },
+        {
+          course: { en: "Computational Thinking and Software Coding", ko: "컴퓨팅사고와 SW코딩" },
+          school: { en: "Sungkyunkwan University", ko: "성균관대학교" },
+          terms: [{ en: "Spring 2024", ko: "2024년 1학기" }],
+        },
+        {
+          course: { en: "Artificial Intelligence Basics & Uses", ko: "AI 기초와 활용" },
+          school: { en: "Sungkyunkwan University", ko: "성균관대학교" },
+          terms: [{ en: "Fall 2022", ko: "2022년 2학기" }],
+        },
+      ],
+    },
+  ],
+
+  /* The two baseball clubs are on the website only, not in the CV. */
   activities: [
     {
+      role: { en: "Member", ko: "부원" },
+      org: { en: "College of Law Baseball Club “Untouchables”, Seoul National University", ko: "법과대학 야구 동아리 “Untouchables”, 서울대학교" },
+      period: { en: "Sep 2026 – Present", ko: "2026.09 – 현재" },
+    },
+    {
+      selected: true,
       role: { en: "Founding President", ko: "초대 학회장" },
       org: { en: "AI Academic Student Society “brAIn”, Sungkyunkwan University", ko: "AI 학술 동아리 “brAIn”, 성균관대학교" },
       period: { en: "Sep 2024 – Feb 2025", ko: "2024.09 – 2025.02" },
     },
     {
+      role: { en: "Member", ko: "부원" },
+      org: { en: "Central Baseball Club “KINGO”, Sungkyunkwan University", ko: "중앙 야구 동아리 “KINGO”, 성균관대학교" },
+      period: { en: "Mar 2020 – Dec 2022", ko: "2020.03 – 2022.12" },
+    },
+    {
+      selected: true,
       role: { en: "President", ko: "학생회장" },
       org: { en: "School of Global Convergence Student Council “cresc.”, Sungkyunkwan University", ko: "글로벌융합학부 학생회 “cresc.”, 성균관대학교" },
       period: { en: "Nov 2021 – Nov 2022", ko: "2021.11 – 2022.11" },
@@ -497,6 +511,7 @@ const SITE = {
       period: { en: "Nov 2021 – Nov 2022", ko: "2021.11 – 2022.11" },
     },
     {
+      selected: true,
       role: { en: "President", ko: "대표 학생" },
       org: { en: "School of Global Convergence Ambassadors “Alimi”, Sungkyunkwan University", ko: "글로벌융합학부 홍보대사 “알리미”, 성균관대학교" },
       period: { en: "Sep 2021 – Aug 2022", ko: "2021.09 – 2022.08" },
@@ -550,8 +565,8 @@ const SITE = {
   footer: {
     copyright: "© 2026 Sumin Kim. All rights reserved.",
     sub: {
-      en: "Last updated December 4, 2026",
-      ko: "2026년 12월 4일 업데이트",
+      en: "Last updated December 7, 2026",
+      ko: "2026년 12월 7일 업데이트",
     },
   },
 };
