@@ -796,7 +796,7 @@ section.block + section.block::before {
 }
 
 /* Abstract: opens in place, across the full width of the entry. It is
-   running text, at the size and line height of the About text */
+   set at the size of the authors line, with the line height of the page */
 .pub-abstract {
   grid-column: 1 / -1;
 }
@@ -806,7 +806,8 @@ section.block + section.block::before {
   padding-left: 1rem;
   max-width: 48rem;
   border-left: 2px solid var(--ink);
-  line-height: 1.6;
+  font-size: 0.9375rem;
+  line-height: 1.5;
   color: var(--ink-2);
 }
 
@@ -1405,10 +1406,9 @@ section.block + section.block::before {
     text-underline-offset: 0.25em;
   }
 
-  /* Running text (About, Athlete, an abstract) is set at the size of the
-     lines under a list title */
-  .prose p,
-  .pub-abstract p {
+  /* Running text (About, Athlete) is set at the size of the lines under a
+     list title */
+  .prose p {
     font-size: 0.9375rem;
   }
 
