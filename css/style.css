@@ -556,6 +556,12 @@ section.block + section.block::before {
   line-height: 1.6;
 }
 
+/* Running text and an abstract fill their column edge to edge */
+.prose p,
+.pub-abstract p {
+  text-align: justify;
+}
+
 .prose p + p {
   margin-top: var(--gap-head);
 }
@@ -1412,10 +1418,15 @@ section.block + section.block::before {
     font-size: 0.9375rem;
   }
 
-  /* About and Athlete fill the narrow column edge to edge. English words
-     may break at a hyphen, which keeps the gaps between them even */
-  .prose p {
-    text-align: justify;
+  /* An abstract is set one step smaller than the lines above it */
+  .pub-abstract p {
+    font-size: 0.875rem;
+  }
+
+  /* In the narrow column English words may break at a hyphen, which keeps
+     the gaps between them even */
+  .prose p,
+  .pub-abstract p {
     -webkit-hyphens: auto;
     hyphens: auto;
     -webkit-hyphenate-limit-before: 4;
