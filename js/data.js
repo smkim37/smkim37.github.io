@@ -8,7 +8,7 @@ const SITE = {
   config: {
     myName: "Sumin Kim", // bolded automatically in author lists
     // Every CV link on the page uses this address. Change ?v= when the PDF is replaced.
-    cv: "assets/suminkim_cv.pdf?v=20261207",
+    cv: "assets/suminkim_cv.pdf?v=20261218",
     // News shows this many of the newest items; the Show more button opens the rest.
     newsShown: 4,
   },
@@ -89,6 +89,14 @@ const SITE = {
    * `highlight: true` shows the text at full strength. */
   news: [
     {
+      date: { en: "Dec 2026", ko: "2026.12" },
+      highlight: true,
+      text: {
+        en: "<b>SumComposer</b> is accepted to <b>ICLR 2027</b>!",
+        ko: "<b>SumComposer</b> 논문이 <b>ICLR 2027</b>에 게재 승인되었습니다!",
+      },
+    },
+    {
       date: { en: "Sep 2026", ko: "2026.09" },
       highlight: true,
       text: {
@@ -153,6 +161,22 @@ const SITE = {
   /* `id` is the CV number and the anchor (#pub-c3). `award`, `image`
    * (assets/pubs/, about 5:2), and `abstract` are optional. */
   publications: [
+    {
+      id: "C4",
+      title: "Do Not Stop at Frame Scoring: Learning to Compose Video Summaries",
+      authors: "Mingu Kang*, Sumin Kim*, Minjun Kim, Sungmin Yang, U Kang, Jaegul Choo†, Yoori Oh†, and Joonseok Lee†",
+      venue: "International Conference on Learning Representations, 2027",
+      venueTag: "ICLR 2027",
+      image: "assets/pubs/sumcomposer.webp",
+      imageAlt: "Prior work scores frames and composes the summary with a fixed pipeline; offline pseudo-summary construction builds training targets, and SumComposer composes the summary segment by segment.",
+      abstract: {
+        en: "Video summarization is a task to extract a sequence of segments to preserve the key content of a video. Recent work on this task tends to focus only on predicting frame importance scores, leaving the segmentation and budget-constrained selection as a fixed pipeline. However, our empirical analysis reveals that a more precise importance score does not reliably translate into a better summary, suggesting that summary composition itself should be trained. Directly learning to compose a summary, however, requires structured summary-level supervision, which is prohibitive to obtain at scale. To address this bottleneck, we introduce offline pseudo-summary construction, transforming existing frame-importance annotations and video content into a structured, budget-aware pseudo-summary. We then introduce SumComposer, a model to autoregressively add a segment to the summary, conditioned on preceding selections. Once trained, it requires neither importance annotations nor language model calls to summarize a video. Our experiments verify that our pseudo-summaries are better aligned with human annotations than fixed construction, and SumComposer trained on these pseudo-labels substantially improves matching and boundary alignment over fixed composition.",
+        ko: "비디오 요약은 비디오의 핵심 내용을 보존하도록 일련의 구간을 추출하는 과제입니다. 최근 연구들은 프레임 중요도 점수를 예측하는 데에만 집중하고, 구간 분할과 분량 제약 아래의 구간 선택은 고정된 파이프라인에 맡기는 경향이 있습니다. 그러나 본 논문의 실증 분석에 따르면 중요도 점수가 더 정확해진다고 해서 반드시 더 좋은 요약으로 이어지지는 않으며, 이는 요약을 구성하는 과정 자체를 학습해야 함을 시사합니다. 하지만 요약 구성을 직접 학습하려면 요약 단위의 구조화된 supervision이 필요하고, 이를 대규모로 확보하기는 매우 어렵습니다. 이 문제를 해결하기 위해, 기존의 프레임 중요도 annotation과 비디오 콘텐츠를 분량 제약을 반영한 구조화된 pseudo-summary로 변환하는 오프라인 pseudo-summary 구축 방법을 제안합니다. 이어서 앞서 선택한 구간들을 조건으로 요약에 구간을 하나씩 autoregressive하게 추가하는 모델 SumComposer를 제안합니다. 학습을 마친 SumComposer는 비디오를 요약할 때 중요도 annotation도, 언어 모델 호출도 필요로 하지 않습니다. 실험을 통해 제안한 pseudo-summary가 고정된 방식으로 구성한 요약보다 사람의 annotation에 더 잘 부합함을 확인하였으며, 이 pseudo-label로 학습한 SumComposer가 고정된 구성 방식에 비해 matching과 boundary alignment를 크게 향상시킴을 보였습니다.",
+      },
+      links: [
+        { label: "Paper", url: "https://openreview.net/forum?id=IfND4Uw8qO" },
+      ],
+    },
     {
       id: "C3",
       title: "From Matching to Reasoning: Query-Aware Long Video Summarization",
@@ -565,8 +589,8 @@ const SITE = {
   footer: {
     copyright: "© 2026 Sumin Kim. All rights reserved.",
     sub: {
-      en: "Last updated December 7, 2026",
-      ko: "2026년 12월 7일 업데이트",
+      en: "Last updated December 18, 2026",
+      ko: "2026년 12월 18일 업데이트",
     },
   },
 };
