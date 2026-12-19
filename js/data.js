@@ -8,7 +8,7 @@ const SITE = {
   config: {
     myName: "Sumin Kim", // bolded automatically in author lists
     // Every CV link on the page uses this address. Change ?v= when the PDF is replaced.
-    cv: "assets/suminkim_cv.pdf?v=20261218",
+    cv: "assets/suminkim_cv.pdf?v=20261219",
     // News shows this many of the newest items; the Show more button opens the rest.
     newsShown: 4,
   },
@@ -314,6 +314,7 @@ const SITE = {
     {
       role: { en: "Reviewer", ko: "리뷰어" },
       items: [
+        { name: "Conference on Computer Vision and Pattern Recognition (CVPR)", year: "2027" },
         { name: "International Conference on Machine Learning (ICML)", year: "2026, 2027" },
         { name: "International Conference on Learning Representations (ICLR)", year: "2027" },
         { name: "Conference on Neural Information Processing Systems (NeurIPS)", year: "2026" },
@@ -589,8 +590,8 @@ const SITE = {
   footer: {
     copyright: "© 2026 Sumin Kim. All rights reserved.",
     sub: {
-      en: "Last updated December 18, 2026",
-      ko: "2026년 12월 18일 업데이트",
+      en: "Last updated December 19, 2026",
+      ko: "2026년 12월 19일 업데이트",
     },
   },
 };
